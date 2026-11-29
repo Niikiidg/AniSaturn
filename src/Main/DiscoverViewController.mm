@@ -508,21 +508,21 @@
     [self addChildViewController:_discussing_view_controller];
     
     _discussing_section_view = [[NamedSectionView alloc] initWithName:NSLocalizedString(@"app.discover.discussing", "") view:_discussing_view_controller.view];
-    _discussing_section_view.layoutMargins = UIEdgeInsetsMake(12, 16, 0, 16);
+    _discussing_section_view.layoutMargins = UIEdgeInsetsMake(16, 16, 0, 16);
     
     _watching_view_controller = [[ReleasesCollectionViewController alloc] initWithAxis:UICollectionViewScrollDirectionHorizontal];
     _watching_view_controller.is_container_view_controller = YES;
     [self addChildViewController:_watching_view_controller];
     
     _watching_section_view = [[NamedSectionView alloc] initWithName:NSLocalizedString(@"app.discover.watching", "") view:_watching_view_controller.view];
-    _watching_section_view.layoutMargins = UIEdgeInsetsMake(12, 16, 0, 16);
+    _watching_section_view.layoutMargins = UIEdgeInsetsMake(16, 16, 0, 16);
     
     _collections_view_controller = [[CollectionsCollectionViewController alloc] initWithAxis:UICollectionViewScrollDirectionHorizontal];
     _collections_view_controller.is_container_view_controller = YES;
     [self addChildViewController:_collections_view_controller];
     
     _collections_section_view = [[NamedSectionView alloc] initWithName:NSLocalizedString(@"app.discover.week_collections", "") view:_collections_view_controller.view];
-    _collections_section_view.layoutMargins = UIEdgeInsetsMake(12, 16, 0, 16);
+    _collections_section_view.layoutMargins = UIEdgeInsetsMake(16, 16, 0, 16);
     
     _comments_view_controller = [[CommentsTableViewController alloc] initWithTableView:[DynamicTableView new] pages:_api_proxy.api->search().comments_week()];
     _comments_view_controller.enable_origin_reference = YES;
@@ -531,7 +531,7 @@
     [self addChildViewController:_comments_view_controller];
     
     _comments_section_view = [[NamedSectionView alloc] initWithName:NSLocalizedString(@"app.discover.week_comments", "") view:_comments_view_controller.view];
-    _comments_section_view.layoutMargins = UIEdgeInsetsMake(12, 16, 0, 16);
+    _comments_section_view.layoutMargins = UIEdgeInsetsMake(16, 16, 0, 16);
 
     _scroll_view.alwaysBounceVertical = YES;
     _scroll_view.showsVerticalScrollIndicator = NO;
