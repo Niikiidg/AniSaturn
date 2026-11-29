@@ -150,10 +150,10 @@ static const CGFloat RATING_BADGE_HEIGHT = 27;
         [_description_label.trailingAnchor constraintLessThanOrEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
         [_description_label.bottomAnchor constraintLessThanOrEqualToAnchor:self.contentView.layoutMarginsGuide.bottomAnchor],
         
-        [_rating_label.trailingAnchor constraintEqualToAnchor:_image_view.trailingAnchor],
+        [_rating_label.trailingAnchor constraintEqualToAnchor:_image_view.trailingAnchor constant:-8],
         [_rating_label.heightAnchor constraintEqualToConstant:RATING_BADGE_HEIGHT],
         [_rating_label.widthAnchor constraintEqualToConstant:44],
-        [_rating_label.bottomAnchor constraintEqualToAnchor:_image_view.bottomAnchor],
+        [_rating_label.bottomAnchor constraintEqualToAnchor:_image_view.bottomAnchor constant:-8],
     ]];
 }
 
@@ -166,7 +166,7 @@ static const CGFloat RATING_BADGE_HEIGHT = 27;
     _ep_count_label.textColor = [AppColorProvider textSecondaryColor];
     _release_date_label.textColor = [AppColorProvider textSecondaryColor];
     _genres_label.textColor = [AppColorProvider primaryColor];
-    _rating_label.textColor = [AppColorProvider textColor];
+    _rating_label.textColor = [UIColor whiteColor];
     _rating_label.backgroundColor = [UIColor systemGrayColor];
 }
 
