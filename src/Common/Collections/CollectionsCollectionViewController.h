@@ -20,6 +20,7 @@
 -(void)setTitle:(NSString*)title;
 -(void)setCommentCount:(NSInteger)comment_count;
 -(void)setBookmarkCount:(NSInteger)bookmark_count;
+-(void)setDiscoverStyleEnabled:(BOOL)enabled;
 @end
 
 @interface CollectionsCollectionViewController : UIViewController
