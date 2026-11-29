@@ -28,6 +28,7 @@
 // Always automatically sets delegate for "PageableDataProviderDelegate"
 @interface ReleasesCollectionViewController : UIViewController <PageableDataProviderDelegate>
 @property(nonatomic) BOOL is_container_view_controller;
+@property(nonatomic) BOOL showsReleaseMetadata;
 
 -(instancetype)initWithAxis:(UICollectionViewScrollDirection)axis;
 -(instancetype)initWithPages:(anixart::Pageable<anixart::Release>::UPtr)pages axis:(UICollectionViewScrollDirection)axis;
