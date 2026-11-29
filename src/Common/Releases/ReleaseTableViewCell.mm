@@ -16,6 +16,7 @@
 @property(nonatomic, retain) UILabel* title_label;
 @property(nonatomic, retain) UILabel* description_label;
 @property(nonatomic, retain) UILabel* ep_count_label;
+@property(nonatomic, retain) UILabel* release_date_label;
 @property(nonatomic, retain) UILabel* genres_label;
 @property(nonatomic, retain) UILabel* rating_label;
 
@@ -65,6 +66,10 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
     _title_label.font = [UIFont boldSystemFontOfSize:_title_label.font.pointSize];
     
     _ep_count_label = [UILabel new];
+    _release_date_label = [UILabel new];
+    _release_date_label.font = [UIFont systemFontOfSize:11];
+    _release_date_label.numberOfLines = 1;
+    _release_date_label.hidden = YES;
 
     _genres_label = [UILabel new];
     _genres_label.font = [UIFont systemFontOfSize:12];
@@ -82,6 +87,7 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
     [self.contentView addSubview:_image_view];
     [self.contentView addSubview:_title_label];
     [self.contentView addSubview:_ep_count_label];
+    [self.contentView addSubview:_release_date_label];
     [self.contentView addSubview:_genres_label];
     [self.contentView addSubview:_description_label];
     [_image_view addSubview:_rating_label];
@@ -89,6 +95,7 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
     _image_view.translatesAutoresizingMaskIntoConstraints = NO;
     _title_label.translatesAutoresizingMaskIntoConstraints = NO;
     _ep_count_label.translatesAutoresizingMaskIntoConstraints = NO;
+    _release_date_label.translatesAutoresizingMaskIntoConstraints = NO;
     _genres_label.translatesAutoresizingMaskIntoConstraints = NO;
     _description_label.translatesAutoresizingMaskIntoConstraints = NO;
     _rating_label.translatesAutoresizingMaskIntoConstraints = NO;
@@ -106,7 +113,11 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
         [_ep_count_label.leadingAnchor constraintEqualToAnchor:_title_label.leadingAnchor],
         [_ep_count_label.trailingAnchor constraintLessThanOrEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
         
-        [_genres_label.topAnchor constraintEqualToAnchor:_ep_count_label.bottomAnchor constant:3],
+        [_release_date_label.topAnchor constraintEqualToAnchor:_ep_count_label.bottomAnchor constant:3],
+        [_release_date_label.leadingAnchor constraintEqualToAnchor:_title_label.leadingAnchor],
+        [_release_date_label.trailingAnchor constraintLessThanOrEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
+        
+        [_genres_label.topAnchor constraintEqualToAnchor:_release_date_label.bottomAnchor constant:3],
         [_genres_label.leadingAnchor constraintEqualToAnchor:_title_label.leadingAnchor],
         [_genres_label.trailingAnchor constraintLessThanOrEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
 
@@ -127,6 +138,7 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
     _title_label.textColor = [AppColorProvider textColor];
     _description_label.textColor = [AppColorProvider textSecondaryColor];
     _ep_count_label.textColor = [AppColorProvider textSecondaryColor];
+    _release_date_label.textColor = [AppColorProvider textSecondaryColor];
     _genres_label.textColor = [AppColorProvider primaryColor];
     _rating_label.textColor = [AppColorProvider textColor];
     _rating_label.backgroundColor = [UIColor systemGrayColor];
@@ -152,6 +164,37 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
     NSString* total_episodes_count = total_ep_count != 0 ? [@(total_ep_count) stringValue] : @"?";
     _ep_count_label.text = [NSString stringWithFormat:@"%@: %@/%@", NSLocalizedString(@"app.release_search.ep_count.text", ""), [@(ep_count) stringValue], total_episodes_count];
     [_ep_count_label sizeToFit];
+}
+
+-(void)setReleaseDate:(NSString*)release_date {
+    NSString* value = [release_date stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    if (value.length == 0) {
+        _release_date_label.text = nil;
+        _release_date_label.hidden = YES;
+        return;
+    }
+
+    NSDate* date = nil;
+    NSArray<NSString*>* formats = @[@"yyyy-MM-dd", @"yyyy-MM-dd'T'HH:mm:ssZZZZZ", @"yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ", @"dd.MM.yyyy"];
+    for (NSString* format in formats) {
+        NSDateFormatter* parser = [NSDateFormatter new];
+        parser.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"];
+        parser.timeZone = [NSTimeZone timeZoneForSecondsFromGMT:0];
+        parser.dateFormat = format;
+        date = [parser dateFromString:value];
+        if (date) break;
+    }
+
+    if (!date) {
+        _release_date_label.text = value;
+    } else {
+        NSDateFormatter* formatter = [NSDateFormatter new];
+        formatter.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"ru_RU"];
+        formatter.timeZone = [NSTimeZone localTimeZone];
+        formatter.dateFormat = @"d MMMM yyyy";
+        _release_date_label.text = [formatter stringFromDate:date];
+    }
+    _release_date_label.hidden = NO;
 }
 
 -(void)setRating:(double)rating {
