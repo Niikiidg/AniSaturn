@@ -481,7 +481,8 @@
     _content_stack_view.axis = UILayoutConstraintAxisVertical;
     _content_stack_view.distribution = UIStackViewDistributionFill;
     _content_stack_view.alignment = UIStackViewAlignmentFill;
-    _content_stack_view.spacing = 14;
+    _content_stack_view.spacing = 18;
+    _content_stack_view.layoutMargins = UIEdgeInsetsZero;
     
     _interesting_view = [DiscoverInterestingView new];
     _interesting_view.layoutMargins = UIEdgeInsetsMake(0, 16, 0, 16);
