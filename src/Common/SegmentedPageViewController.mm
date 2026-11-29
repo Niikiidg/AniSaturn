@@ -94,7 +94,7 @@
         [_segmented_control.topAnchor constraintEqualToAnchor:_segments_scroll_view.topAnchor],
         [_segmented_control.leadingAnchor constraintEqualToAnchor:_segments_scroll_view.leadingAnchor],
         [_segmented_control.trailingAnchor constraintEqualToAnchor:_segments_scroll_view.trailingAnchor],
-        [_segmented_control.widthAnchor constraintGreaterThanOrEqualToAnchor:self.view.safeAreaLayoutGuide.widthAnchor],
+        [_segmented_control.widthAnchor constraintGreaterThanOrEqualToAnchor:_segments_scroll_view.widthAnchor],
         [_segmented_control.heightAnchor constraintEqualToAnchor:_segments_scroll_view.heightAnchor],
         
         [_page_view_controller.view.topAnchor constraintEqualToAnchor:_segments_scroll_view.bottomAnchor constant:12],
