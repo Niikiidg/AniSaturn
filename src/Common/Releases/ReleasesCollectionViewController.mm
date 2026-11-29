@@ -390,7 +390,7 @@
     [cell setImageUrl:image_url];
     [cell setTitle:TO_NSSTRING(release->title_ru)];
     [cell setSetEpisodeCount:episode_count];
-    [cell setReleaseDate:release->status == anixart::Release::Status::Upcoming ? TO_NSSTRING(release->release_date) : @""];
+    [cell setReleaseDate:TO_NSSTRING(release->release_date)];
     [cell setGenres:TO_NSSTRING(release->genres)];
     [cell setRating:release->grade];
     [cell setListStatus:release->profile_list_status];
