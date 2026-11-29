@@ -19,6 +19,7 @@
 @property(nonatomic, retain) LoadableImageView* image_view;
 @property(nonatomic, retain) UILabel* title_label;
 @property(nonatomic, retain) UILabel* episode_count_label;
+@property(nonatomic, retain) UILabel* genres_label;
 @property(nonatomic, retain) UILabel* rating_badge_label;
 @property(nonatomic, retain) UILabel* list_status_label;
 
@@ -58,6 +59,10 @@
     _title_label.numberOfLines = 2;
     
     _episode_count_label = [UILabel new];
+
+    _genres_label = [UILabel new];
+    _genres_label.font = [UIFont systemFontOfSize:11];
+    _genres_label.numberOfLines = 2;
     
     _rating_badge_label = [UILabel new];
     _rating_badge_label.clipsToBounds = YES;
@@ -71,12 +76,14 @@
     [self.contentView addSubview:_image_view];
     [self.contentView addSubview:_title_label];
     [self.contentView addSubview:_episode_count_label];
+    [self.contentView addSubview:_genres_label];
     [_image_view addSubview:_rating_badge_label];
     [_image_view addSubview:_list_status_label];
     
     _image_view.translatesAutoresizingMaskIntoConstraints = NO;
     _title_label.translatesAutoresizingMaskIntoConstraints = NO;
     _episode_count_label.translatesAutoresizingMaskIntoConstraints = NO;
+    _genres_label.translatesAutoresizingMaskIntoConstraints = NO;
     _rating_badge_label.translatesAutoresizingMaskIntoConstraints = NO;
     _list_status_label.translatesAutoresizingMaskIntoConstraints = NO;
     // TODO: remove constraint errors
@@ -99,7 +106,10 @@
         [_episode_count_label.topAnchor constraintEqualToAnchor:_title_label.bottomAnchor constant:5],
         [_episode_count_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
         [_episode_count_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
-        [_episode_count_label.bottomAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.bottomAnchor],
+        [_genres_label.topAnchor constraintEqualToAnchor:_episode_count_label.bottomAnchor constant:3],
+        [_genres_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
+        [_genres_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
+        [_genres_label.bottomAnchor constraintLessThanOrEqualToAnchor:self.contentView.layoutMarginsGuide.bottomAnchor],
         
         [_list_status_label.topAnchor constraintEqualToAnchor:_image_view.topAnchor],
         [_list_status_label.leadingAnchor constraintEqualToAnchor:_image_view.leadingAnchor],
@@ -111,6 +121,7 @@
     _image_view.backgroundColor = [AppColorProvider foregroundColor1];
     _title_label.textColor = [AppColorProvider textColor];
     _episode_count_label.textColor = [AppColorProvider textSecondaryColor];
+    _genres_label.textColor = [AppColorProvider primaryColor];
 }
 -(void)layoutSubviews {
     [super layoutSubviews];
@@ -124,6 +135,11 @@
 }
 -(void)setSetEpisodeCount:(NSString*)episode_count {
     _episode_count_label.text = episode_count;
+}
+-(void)setGenres:(NSString*)genres {
+    NSString* value = [genres stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    _genres_label.text = value;
+    _genres_label.hidden = value.length == 0;
 }
 -(void)setRating:(double)rating {
     _rating_badge_label.text = [@(round(rating * 10) / 10) stringValue];
@@ -303,6 +319,7 @@
     [cell setImageUrl:image_url];
     [cell setTitle:TO_NSSTRING(release->title_ru)];
     [cell setSetEpisodeCount:episode_count];
+    [cell setGenres:TO_NSSTRING(release->genres)];
     [cell setRating:release->grade];
     [cell setListStatus:release->profile_list_status];
     return cell;
@@ -317,7 +334,7 @@
     CGFloat width_inset = collection_view_layout.sectionInset.left + collection_view_layout.sectionInset.right + 10;
     CGFloat item_insets = collection_view_layout.minimumLineSpacing * (_axis_item_count - 1);
     CGFloat item_width = (collection_view.bounds.size.width - width_inset - item_insets) / _axis_item_count;
-    return CGSizeMake(item_width, item_width * (19. / 9));
+    return CGSizeMake(item_width, item_width * (21. / 9));
 }
 
 -(UIContextMenuConfiguration *)collectionView:(UICollectionView *)collection_view contextMenuConfigurationForItemAtIndexPath:(NSIndexPath *)index_path point:(CGPoint)point {

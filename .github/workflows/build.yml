@@ -73,6 +73,14 @@ jobs:
           APP_PATH=$(find build/Release-iphoneos -name "*.app" -type d | head -n 1)
           echo "app_path=$APP_PATH" >> $GITHUB_OUTPUT
 
+      - name: Add app names for iLoader compatibility
+        run: |
+          APP_PLIST="${{ steps.locate.outputs.app_path }}/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleName AniSaturn" "$APP_PLIST" 2>/dev/null || \
+            /usr/libexec/PlistBuddy -c "Add :CFBundleName string AniSaturn" "$APP_PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName AniSaturn" "$APP_PLIST" 2>/dev/null || \
+            /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string AniSaturn" "$APP_PLIST"
+
       - name: Package IPA
         run: |
           mkdir -p Payload

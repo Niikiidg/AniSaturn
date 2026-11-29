@@ -16,6 +16,7 @@
 @property(nonatomic, retain) UILabel* title_label;
 @property(nonatomic, retain) UILabel* description_label;
 @property(nonatomic, retain) UILabel* ep_count_label;
+@property(nonatomic, retain) UILabel* genres_label;
 @property(nonatomic, retain) UILabel* rating_label;
 
 @end
@@ -64,6 +65,10 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
     _title_label.font = [UIFont boldSystemFontOfSize:_title_label.font.pointSize];
     
     _ep_count_label = [UILabel new];
+
+    _genres_label = [UILabel new];
+    _genres_label.font = [UIFont systemFontOfSize:12];
+    _genres_label.numberOfLines = 2;
     
     _description_label = [UILabel new];
     _description_label.numberOfLines = -1;
@@ -77,12 +82,14 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
     [self.contentView addSubview:_image_view];
     [self.contentView addSubview:_title_label];
     [self.contentView addSubview:_ep_count_label];
+    [self.contentView addSubview:_genres_label];
     [self.contentView addSubview:_description_label];
     [_image_view addSubview:_rating_label];
     
     _image_view.translatesAutoresizingMaskIntoConstraints = NO;
     _title_label.translatesAutoresizingMaskIntoConstraints = NO;
     _ep_count_label.translatesAutoresizingMaskIntoConstraints = NO;
+    _genres_label.translatesAutoresizingMaskIntoConstraints = NO;
     _description_label.translatesAutoresizingMaskIntoConstraints = NO;
     _rating_label.translatesAutoresizingMaskIntoConstraints = NO;
     [NSLayoutConstraint activateConstraints:@[
@@ -99,7 +106,11 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
         [_ep_count_label.leadingAnchor constraintEqualToAnchor:_title_label.leadingAnchor],
         [_ep_count_label.trailingAnchor constraintLessThanOrEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
         
-        [_description_label.topAnchor constraintEqualToAnchor:_ep_count_label.bottomAnchor constant:5],
+        [_genres_label.topAnchor constraintEqualToAnchor:_ep_count_label.bottomAnchor constant:3],
+        [_genres_label.leadingAnchor constraintEqualToAnchor:_title_label.leadingAnchor],
+        [_genres_label.trailingAnchor constraintLessThanOrEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
+
+        [_description_label.topAnchor constraintEqualToAnchor:_genres_label.bottomAnchor constant:4],
         [_description_label.leadingAnchor constraintEqualToAnchor:_title_label.leadingAnchor],
         [_description_label.trailingAnchor constraintLessThanOrEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
         [_description_label.bottomAnchor constraintLessThanOrEqualToAnchor:self.contentView.layoutMarginsGuide.bottomAnchor],
@@ -116,6 +127,7 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
     _title_label.textColor = [AppColorProvider textColor];
     _description_label.textColor = [AppColorProvider textSecondaryColor];
     _ep_count_label.textColor = [AppColorProvider textSecondaryColor];
+    _genres_label.textColor = [AppColorProvider primaryColor];
     _rating_label.textColor = [AppColorProvider textColor];
     _rating_label.backgroundColor = [UIColor systemGrayColor];
 }
@@ -128,6 +140,12 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
 }
 -(void)setDescription:(NSString*)description; {
     _description_label.text = description;
+}
+
+-(void)setGenres:(NSString*)genres {
+    NSString* value = [genres stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    _genres_label.text = value;
+    _genres_label.hidden = value.length == 0;
 }
 
 -(void)setEpCount:(NSUInteger)ep_count totalEpCount:(NSUInteger)total_ep_count {

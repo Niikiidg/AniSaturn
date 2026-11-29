@@ -191,6 +191,7 @@
     [cell setTitle:TO_NSSTRING(release->title_ru)];
     [cell setDescription:TO_NSSTRING(release->description)];
     [cell setEpCount:release->episodes_released totalEpCount:release->episodes_total];
+    [cell setGenres:TO_NSSTRING(release->genres)];
     [cell setRating:release->grade];
     [cell setImageUrl:image_url];
     

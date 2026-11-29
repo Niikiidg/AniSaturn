@@ -21,6 +21,7 @@
 -(void)setImageUrl:(NSURL*)image_url;
 -(void)setTitle:(NSString*)title;
 -(void)setDescription:(NSString*)description;
+-(void)setGenres:(NSString*)genres;
 -(void)setAccesibilityView:(UIView*)accesibility_view;
 -(void)setRating:(double)rating;
 -(void)setEpCount:(NSUInteger)ep_count totalEpCount:(NSUInteger)total_ep_count;
