@@ -63,11 +63,11 @@
     }
     _segmented_control.selectedSegmentIndex = 0;
     _segmented_control.apportionsSegmentWidthsByContent = YES;
-    _segmented_control.layer.cornerRadius = 13;
+    _segmented_control.layer.cornerRadius = 14;
     _segmented_control.layer.borderWidth = 1.0 / UIScreen.mainScreen.scale;
     _segmented_control.clipsToBounds = YES;
-    [_segmented_control setTitleTextAttributes:@{NSFontAttributeName: [UIFont systemFontOfSize:12 weight:UIFontWeightSemibold], NSForegroundColorAttributeName: [AppColorProvider textSecondaryColor]} forState:UIControlStateNormal];
-    [_segmented_control setTitleTextAttributes:@{NSFontAttributeName: [UIFont systemFontOfSize:12 weight:UIFontWeightSemibold], NSForegroundColorAttributeName: [UIColor whiteColor]} forState:UIControlStateSelected];
+    [_segmented_control setTitleTextAttributes:@{NSFontAttributeName: [UIFont systemFontOfSize:12.5 weight:UIFontWeightMedium], NSForegroundColorAttributeName: [AppColorProvider textSecondaryColor]} forState:UIControlStateNormal];
+    [_segmented_control setTitleTextAttributes:@{NSFontAttributeName: [UIFont systemFontOfSize:12.5 weight:UIFontWeightSemibold], NSForegroundColorAttributeName: [UIColor whiteColor]} forState:UIControlStateSelected];
     [_segmented_control addTarget:self action:@selector(onPagesSegmentChanged:) forControlEvents:UIControlEventValueChanged];
     
     _page_view_controller = [[UIPageViewController alloc] initWithTransitionStyle:UIPageViewControllerTransitionStyleScroll navigationOrientation:UIPageViewControllerNavigationOrientationHorizontal options:nil];
@@ -89,7 +89,7 @@
         [_segments_scroll_view.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor],
         [_segments_scroll_view.leadingAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.leadingAnchor constant:16],
         [_segments_scroll_view.widthAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.widthAnchor constant:-32],
-        [_segments_scroll_view.heightAnchor constraintEqualToConstant:42],
+        [_segments_scroll_view.heightAnchor constraintEqualToConstant:44],
         
         [_segmented_control.topAnchor constraintEqualToAnchor:_segments_scroll_view.topAnchor],
         [_segmented_control.leadingAnchor constraintEqualToAnchor:_segments_scroll_view.leadingAnchor],
@@ -97,7 +97,7 @@
         [_segmented_control.widthAnchor constraintGreaterThanOrEqualToAnchor:_segments_scroll_view.widthAnchor],
         [_segmented_control.heightAnchor constraintEqualToAnchor:_segments_scroll_view.heightAnchor],
         
-        [_page_view_controller.view.topAnchor constraintEqualToAnchor:_segments_scroll_view.bottomAnchor constant:12],
+        [_page_view_controller.view.topAnchor constraintEqualToAnchor:_segments_scroll_view.bottomAnchor constant:14],
         [_page_view_controller.view.topAnchor constraintGreaterThanOrEqualToAnchor:self.view.topAnchor],
         [_page_view_controller.view.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor],
         [_page_view_controller.view.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
