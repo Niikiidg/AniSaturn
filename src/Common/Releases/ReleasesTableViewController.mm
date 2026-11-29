@@ -76,6 +76,7 @@
     _table_view.dataSource = self;
     _table_view.delegate = self;
     _table_view.prefetchDataSource = self;
+    _table_view.separatorStyle = UITableViewCellSeparatorStyleNone;
     _table_view.contentInsetAdjustmentBehavior = _is_container_view_controller ? UIScrollViewContentInsetAdjustmentNever : UIScrollViewContentInsetAdjustmentAutomatic;
     
     self.view = _table_view;
@@ -174,7 +175,7 @@
     return [_data_provider getItemsCount];
 }
 -(CGFloat)tableView:(UITableView*)table_view heightForRowAtIndexPath:(NSIndexPath*)index_path {
-    return 175;
+    return 184;
 }
 -(UITableViewCell*)tableView:(UITableView*)table_view cellForRowAtIndexPath:(NSIndexPath*)index_path {
     NSInteger index = [index_path item];
