@@ -20,6 +20,10 @@
 @property(nonatomic, retain) UILabel* title_label;
 @property(nonatomic, retain) UILabel* episode_count_label;
 @property(nonatomic, retain) NSLayoutConstraint* episode_count_height_constraint;
+@property(nonatomic, retain) NSLayoutConstraint* release_date_height_constraint;
+@property(nonatomic, retain) NSLayoutConstraint* genres_height_constraint;
+@property(nonatomic, retain) NSLayoutConstraint* release_date_top_constraint;
+@property(nonatomic, retain) NSLayoutConstraint* genres_top_constraint;
 @property(nonatomic, retain) UILabel* release_date_label;
 @property(nonatomic, retain) UILabel* genres_label;
 @property(nonatomic, retain) UILabel* rating_badge_label;
@@ -132,17 +136,21 @@
         [_title_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
 
         [_episode_count_label.topAnchor constraintEqualToAnchor:_title_label.bottomAnchor constant:4],
-        [_release_date_label.topAnchor constraintEqualToAnchor:_episode_count_label.bottomAnchor constant:3],
+        (_release_date_top_constraint = [_release_date_label.topAnchor constraintEqualToAnchor:_episode_count_label.bottomAnchor constant:3]),
         [_release_date_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
         [_release_date_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
 
-        [_genres_label.topAnchor constraintEqualToAnchor:_release_date_label.bottomAnchor constant:3],
+        (_genres_top_constraint = [_genres_label.topAnchor constraintEqualToAnchor:_release_date_label.bottomAnchor constant:3]),
         [_genres_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
         [_genres_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
         [_episode_count_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
         [_episode_count_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
         [_episode_count_label.bottomAnchor constraintLessThanOrEqualToAnchor:self.contentView.layoutMarginsGuide.bottomAnchor],
     ]];
+    _release_date_height_constraint = [_release_date_label.heightAnchor constraintEqualToConstant:0];
+    _release_date_height_constraint.priority = 999;
+    _genres_height_constraint = [_genres_label.heightAnchor constraintEqualToConstant:0];
+    _genres_height_constraint.priority = 999;
 }
 -(void)setupLayout {
     _image_view.backgroundColor = [AppColorProvider foregroundColor1];
@@ -213,6 +221,10 @@
 -(void)setShowsReleaseMetadata:(BOOL)shows_metadata {
     _release_date_label.hidden = !shows_metadata;
     _genres_label.hidden = !shows_metadata;
+    _release_date_height_constraint.active = !shows_metadata;
+    _genres_height_constraint.active = !shows_metadata;
+    _release_date_top_constraint.constant = shows_metadata ? 3 : 0;
+    _genres_top_constraint.constant = shows_metadata ? 3 : 0;
 }
 -(void)setRating:(double)rating {
     if (rating <= 0) {
