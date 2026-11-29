@@ -36,6 +36,7 @@
 -(void)refresh;
 
 -(void)setHeaderView:(UIView*)header_view;
+-(void)setDiscoverStyleEnabled:(BOOL)enabled;
 
 @end
 
