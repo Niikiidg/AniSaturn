@@ -94,7 +94,10 @@
         [view_controllers insertObject:
          [[ReleasesViewController alloc] initWithPages:_api_proxy.api->releases().profile_favorites(_profile_id, _lists_sort, 0, 0)] atIndex:0];
         [view_controllers insertObject:[[ReleasesHistoryTableViewController alloc] initWithTableView:[UITableView new] pages:_api_proxy.api->releases().get_history(0)] atIndex:0];
-        [view_controllers insertObject:[[CollectionsCollectionViewController alloc] initWithPages:_api_proxy.api->collections().my_favorite_collections(0) axis:UICollectionViewScrollDirectionVertical] atIndex:0];
+
+        CollectionsCollectionViewController* favorite_collections = [[CollectionsCollectionViewController alloc] initWithPages:_api_proxy.api->collections().my_favorite_collections(0) axis:UICollectionViewScrollDirectionVertical];
+        [favorite_collections setDiscoverStyleEnabled:YES];
+        [view_controllers insertObject:favorite_collections atIndex:0];
     }
     return view_controllers;
 }
