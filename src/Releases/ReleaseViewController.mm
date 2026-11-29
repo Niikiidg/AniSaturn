@@ -177,6 +177,8 @@
 @property(nonatomic, retain) ReleaseNamedImageView* status_info_view;
 @property(nonatomic, retain) ReleaseNamedImageView* author_info_view;
 @property(nonatomic, retain) UILabel* tags_label;
+@property(nonatomic, retain) UIScrollView* genres_scroll_view;
+@property(nonatomic, retain) UIStackView* genres_stack_view;
 @property(nonatomic, retain) ExpandableLabel* description_label;
 
 @property(nonatomic, retain) NSMutableArray<NamedSectionView*>* named_sections;
@@ -883,7 +885,16 @@
     _info_stack_view.alignment = UIStackViewAlignmentFill;
     
     _tags_label = [UILabel new];
-    
+
+    _genres_scroll_view = [UIScrollView new];
+    _genres_scroll_view.showsHorizontalScrollIndicator = NO;
+    _genres_stack_view = [UIStackView new];
+    _genres_stack_view.axis = UILayoutConstraintAxisHorizontal;
+    _genres_stack_view.alignment = UIStackViewAlignmentCenter;
+    _genres_stack_view.distribution = UIStackViewDistributionFill;
+    _genres_stack_view.spacing = 8;
+    [_genres_scroll_view addSubview:_genres_stack_view];
+
     _prod_info_view = [[ReleaseNamedImageView alloc] initWithImage:[UIImage systemImageNamed:@"a.circle"]];
     _ep_info_view = [[ReleaseNamedImageView alloc] initWithImage:[UIImage systemImageNamed:@"rectangle.stack"]];
     _status_info_view = [[ReleaseNamedImageView alloc] initWithImage:[UIImage systemImageNamed:@"calendar"]];
@@ -963,6 +974,7 @@
     [_content_stack_view addArrangedSubview:_status_info_view];
     [_content_stack_view addArrangedSubview:_author_info_view];
     [_content_stack_view addArrangedSubview:_tags_label];
+    [_content_stack_view addArrangedSubview:_genres_scroll_view];
     [_content_stack_view addArrangedSubview:_description_label];
     
     [_actions_stack_view addArrangedSubview:[UIView new]];
@@ -996,6 +1008,16 @@
     _author_info_view.translatesAutoresizingMaskIntoConstraints = NO;
     _tags_label.translatesAutoresizingMaskIntoConstraints = NO;
     _description_label.translatesAutoresizingMaskIntoConstraints = NO;
+    _genres_scroll_view.translatesAutoresizingMaskIntoConstraints = NO;
+    _genres_stack_view.translatesAutoresizingMaskIntoConstraints = NO;
+    [NSLayoutConstraint activateConstraints:@[
+        [_genres_stack_view.topAnchor constraintEqualToAnchor:_genres_scroll_view.topAnchor],
+        [_genres_stack_view.bottomAnchor constraintEqualToAnchor:_genres_scroll_view.bottomAnchor],
+        [_genres_stack_view.leadingAnchor constraintEqualToAnchor:_genres_scroll_view.contentLayoutGuide.leadingAnchor],
+        [_genres_stack_view.trailingAnchor constraintEqualToAnchor:_genres_scroll_view.contentLayoutGuide.trailingAnchor],
+        [_genres_stack_view.heightAnchor constraintEqualToAnchor:_genres_scroll_view.frameLayoutGuide.heightAnchor]
+    ]];
+    [_genres_scroll_view.heightAnchor constraintEqualToConstant:34].active = YES;
     [NSLayoutConstraint activateConstraints:@[
         [_content_stack_view.topAnchor constraintEqualToAnchor:_scroll_view.topAnchor],
         [_content_stack_view.leadingAnchor constraintEqualToAnchor:_scroll_view.leadingAnchor],
@@ -1018,6 +1040,7 @@
         [_ep_info_view.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
         [_status_info_view.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
         [_author_info_view.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
+        [_genres_scroll_view.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
         [_description_label.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
 
         [_play_button.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
@@ -1112,7 +1135,27 @@
     [_ep_info_view setContent:ep_info_content];
     [_status_info_view setContent:status_info_content];
     [_author_info_view setContent:author_info_content];
-    
+
+    // Render each genre as a tappable chip. Use the canonical genre names supplied by Anixart.
+    [_genres_stack_view.arrangedSubviews makeObjectsPerformSelector:@selector(removeFromSuperview)];
+    NSString* release_genres = TO_NSSTRING(_release->genres);
+    NSArray<NSString*>* all_genres = [_api_proxy getGenresArray];
+    for (NSString* genre in all_genres) {
+        if ([release_genres rangeOfString:genre options:NSCaseInsensitiveSearch].location == NSNotFound) {
+            continue;
+        }
+        UIButton* genre_button = [UIButton buttonWithType:UIButtonTypeSystem];
+        [genre_button setTitle:genre forState:UIControlStateNormal];
+        genre_button.titleLabel.font = [UIFont systemFontOfSize:14 weight:UIFontWeightMedium];
+        [genre_button setTitleColor:[AppColorProvider primaryColor] forState:UIControlStateNormal];
+        genre_button.backgroundColor = [AppColorProvider foregroundColor1];
+        genre_button.layer.cornerRadius = 9;
+        genre_button.contentEdgeInsets = UIEdgeInsetsMake(6, 11, 6, 11);
+        [genre_button addTarget:self action:@selector(onGenreButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
+        [_genres_stack_view addArrangedSubview:genre_button];
+    }
+    _genres_scroll_view.hidden = _genres_stack_view.arrangedSubviews.count == 0;
+
     [_description_label setText:TO_NSSTRING(_release->description)];
     
     [_rating_view setRelease:_release];
@@ -1296,6 +1339,20 @@
 
 -(void)releasePreviewView:(ReleasePreviewsView *)release_preview_view didSelectPreviewWithUrl:(NSURL *)url {
     // TODO
+}
+
+-(IBAction)onGenreButtonPressed:(UIButton*)sender {
+    NSString* genre = sender.currentTitle;
+    if (genre.length == 0) {
+        return;
+    }
+
+    anixart::requests::FilterRequest filter_request;
+    filter_request.genres.push_back(TO_STDSTRING(genre));
+    anixart::FilterPages::UPtr pages = _api_proxy.api->search().filter_search(filter_request, false, 0);
+    ReleasesViewController* results_view_controller = [[ReleasesViewController alloc] initWithPages:std::move(pages)];
+    results_view_controller.title = genre;
+    [self.navigationController pushViewController:results_view_controller animated:YES];
 }
 
 -(void)releaseRelatedView:(ReleaseRelatedView *)release_related__view didSelectRelease:(anixart::Release::Ptr)release {
