@@ -176,6 +176,7 @@
 @property(nonatomic, retain) ReleaseNamedImageView* ep_info_view;
 @property(nonatomic, retain) ReleaseNamedImageView* status_info_view;
 @property(nonatomic, retain) ReleaseNamedImageView* author_info_view;
+@property(nonatomic, retain) UIButton* studio_button;
 @property(nonatomic, retain) UILabel* tags_label;
 @property(nonatomic, retain) UIScrollView* genres_scroll_view;
 @property(nonatomic, retain) UIStackView* genres_stack_view;
@@ -899,7 +900,19 @@
     _ep_info_view = [[ReleaseNamedImageView alloc] initWithImage:[UIImage systemImageNamed:@"rectangle.stack"]];
     _status_info_view = [[ReleaseNamedImageView alloc] initWithImage:[UIImage systemImageNamed:@"calendar"]];
     _author_info_view = [[ReleaseNamedImageView alloc] initWithImage:[UIImage systemImageNamed:@"person.3"]];
-    
+
+    _studio_button = [UIButton buttonWithType:UIButtonTypeSystem];
+    [_studio_button setImage:[UIImage systemImageNamed:@"building.2"] forState:UIControlStateNormal];
+    _studio_button.contentHorizontalAlignment = UIControlContentHorizontalAlignmentLeft;
+    _studio_button.titleLabel.font = [UIFont systemFontOfSize:16];
+    _studio_button.tintColor = [AppColorProvider primaryColor];
+    [_studio_button setTitleColor:[AppColorProvider textColor] forState:UIControlStateNormal];
+    _studio_button.backgroundColor = [AppColorProvider foregroundColor1];
+    _studio_button.layer.cornerRadius = 8;
+    _studio_button.contentEdgeInsets = UIEdgeInsetsMake(6, 8, 6, 8);
+    _studio_button.imageEdgeInsets = UIEdgeInsetsMake(0, 0, 0, 7);
+    [_studio_button addTarget:self action:@selector(onStudioButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
+
     _description_label = [ExpandableLabel new];
     
     _rating_view = [ReleaseRatingView new];
@@ -972,6 +985,7 @@
     [_content_stack_view addArrangedSubview:_prod_info_view];
     [_content_stack_view addArrangedSubview:_ep_info_view];
     [_content_stack_view addArrangedSubview:_status_info_view];
+    [_content_stack_view addArrangedSubview:_studio_button];
     [_content_stack_view addArrangedSubview:_author_info_view];
     [_content_stack_view addArrangedSubview:_tags_label];
     [_content_stack_view addArrangedSubview:_genres_scroll_view];
@@ -1006,6 +1020,7 @@
     _ep_info_view.translatesAutoresizingMaskIntoConstraints = NO;
     _status_info_view.translatesAutoresizingMaskIntoConstraints = NO;
     _author_info_view.translatesAutoresizingMaskIntoConstraints = NO;
+    _studio_button.translatesAutoresizingMaskIntoConstraints = NO;
     _tags_label.translatesAutoresizingMaskIntoConstraints = NO;
     _description_label.translatesAutoresizingMaskIntoConstraints = NO;
     _genres_scroll_view.translatesAutoresizingMaskIntoConstraints = NO;
@@ -1040,6 +1055,7 @@
         [_ep_info_view.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
         [_status_info_view.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
         [_author_info_view.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
+        [_studio_button.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
         [_genres_scroll_view.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
         [_description_label.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
 
@@ -1123,18 +1139,25 @@
     NSString* prod_info_content = [NSString stringWithFormat:@"%@, %@ %@ %@", TO_NSSTRING(_release->country), [ReleasesPageableDataProvider getSeasonNameFor:_release->season], TO_NSSTRING(_release->year), NSLocalizedString(@"app.release.general.year.end", "")];
     NSString* ep_info_content = [NSString stringWithFormat:@"%d/%@ %@ %ld %@", _release->episodes_released, ep_count, NSLocalizedString(@"app.release.general.ep_info.separator", ""), _release->duration.count(), NSLocalizedString(@"app.release.general.ep_info.end", "")];
     NSString* status_info_content = [NSString stringWithFormat:@"%@, %@%@", [ReleasesPageableDataProvider getCategoryNameFor:_release->category], [ReleasesPageableDataProvider getStatusNameFor:_release->status], [self makeAiredOnString]];
-    NSString* author_info_content = [NSString stringWithFormat:@"%@ %@", NSLocalizedString(@"app.release.general.author_info.studio", ""), TO_NSSTRING(_release->studio)];
+    NSString* studio_name = TO_NSSTRING(_release->studio);
+    NSString* studio_title = [NSString stringWithFormat:@"%@ %@", NSLocalizedString(@"app.release.general.author_info.studio", ""), studio_name];
+    [_studio_button setTitle:studio_title forState:UIControlStateNormal];
+    _studio_button.hidden = studio_name.length == 0;
+
+    NSMutableArray<NSString*>* author_lines = [NSMutableArray new];
     if (!_release->author.empty()) {
-        author_info_content = [author_info_content stringByAppendingFormat:@"\n%@ %@", NSLocalizedString(@"app.release.general.author_info.author", ""), TO_NSSTRING(_release->author)];
+        [author_lines addObject:[NSString stringWithFormat:@"%@ %@", NSLocalizedString(@"app.release.general.author_info.author", ""), TO_NSSTRING(_release->author)]];
     }
     if (!_release->director.empty()) {
-        author_info_content = [author_info_content stringByAppendingFormat:@"\n%@ %@", NSLocalizedString(@"app.release.general.author_info.director", ""), TO_NSSTRING(_release->director)];
+        [author_lines addObject:[NSString stringWithFormat:@"%@ %@", NSLocalizedString(@"app.release.general.author_info.director", ""), TO_NSSTRING(_release->director)]];
     }
-    
+    NSString* author_info_content = [author_lines componentsJoinedByString:@"\\n"];
+
     [_prod_info_view setContent:prod_info_content];
     [_ep_info_view setContent:ep_info_content];
     [_status_info_view setContent:status_info_content];
     [_author_info_view setContent:author_info_content];
+    _author_info_view.hidden = author_lines.count == 0;
 
     // Render each genre as a tappable chip. Use the canonical genre names supplied by Anixart.
     [_genres_stack_view.arrangedSubviews makeObjectsPerformSelector:@selector(removeFromSuperview)];
@@ -1339,6 +1362,20 @@
 
 -(void)releasePreviewView:(ReleasePreviewsView *)release_preview_view didSelectPreviewWithUrl:(NSURL *)url {
     // TODO
+}
+
+-(IBAction)onStudioButtonPressed:(UIButton*)sender {
+    NSString* studio = TO_NSSTRING(_release->studio);
+    if (studio.length == 0) {
+        return;
+    }
+
+    anixart::requests::FilterRequest filter_request;
+    filter_request.studio = TO_STDSTRING(studio);
+    anixart::FilterPages::UPtr pages = _api_proxy.api->search().filter_search(filter_request, false, 0);
+    ReleasesViewController* results_view_controller = [[ReleasesViewController alloc] initWithPages:std::move(pages)];
+    results_view_controller.title = studio;
+    [self.navigationController pushViewController:results_view_controller animated:YES];
 }
 
 -(IBAction)onGenreButtonPressed:(UIButton*)sender {
