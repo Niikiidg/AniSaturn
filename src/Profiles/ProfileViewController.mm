@@ -228,7 +228,9 @@
 
 -(void)setupLayout {
     self.backgroundColor = [AppColorProvider foregroundColor1];
-    self.layer.cornerRadius = 12.0;
+    self.layer.cornerRadius = 16.0;
+    self.layer.borderWidth = 1.0 / UIScreen.mainScreen.scale;
+    self.layer.borderColor = [AppColorProvider foregroundColor2].CGColor;
     self.clipsToBounds = YES;
     _count_label.textColor = [AppColorProvider textColor];
     _name_label.textColor = [AppColorProvider textSecondaryColor];
@@ -264,23 +266,23 @@
     _stats_stack_view.axis = UILayoutConstraintAxisHorizontal;
     _stats_stack_view.distribution = UIStackViewDistributionFillEqually;
     _stats_stack_view.alignment = UIStackViewAlignmentFill;
-    _stats_stack_view.spacing = 8;
+    _stats_stack_view.spacing = 10;
     
     _comment_count_stat_button = [[ProfileStatsButton alloc] initWithName:NSLocalizedString(@"app.profile.stats_block.comment_count.name", "")];
     [_comment_count_stat_button addTarget:self action:@selector(onCommentsStatButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
-    _comment_count_stat_button.layer.cornerRadius = 12;
+    _comment_count_stat_button.layer.cornerRadius = 16;
     
     _video_count_stat_button = [[ProfileStatsButton alloc] initWithName:NSLocalizedString(@"app.profile.stats_block.video_count.name", "")];
     [_video_count_stat_button addTarget:self action:@selector(onVideosStatButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
-    _video_count_stat_button.layer.cornerRadius = 12;
+    _video_count_stat_button.layer.cornerRadius = 16;
     
     _collection_count_stat_button = [[ProfileStatsButton alloc] initWithName:NSLocalizedString(@"app.profile.stats_block.collection_count.name", "")];
     [_collection_count_stat_button addTarget:self action:@selector(onCollectionsStatButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
-    _collection_count_stat_button.layer.cornerRadius = 12;
+    _collection_count_stat_button.layer.cornerRadius = 16;
     
     _friend_count_stat_button = [[ProfileStatsButton alloc] initWithName:NSLocalizedString(@"app.profile.stats_block.friend_count.name", "")];
     [_friend_count_stat_button addTarget:self action:@selector(onFriendsStatButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
-    _friend_count_stat_button.layer.cornerRadius = 12;
+    _friend_count_stat_button.layer.cornerRadius = 16;
     
     [self addSubview:_stats_stack_view];
     [_stats_stack_view addArrangedSubview:_comment_count_stat_button];
@@ -339,7 +341,9 @@
 }
 -(void)setup {
     self.contentView.clipsToBounds = YES;
-    self.contentView.layer.cornerRadius = 10;
+    self.contentView.layer.cornerRadius = 12;
+    self.contentView.layer.borderWidth = 1.0 / UIScreen.mainScreen.scale;
+    self.contentView.layer.borderColor = [AppColorProvider foregroundColor2].CGColor;
     
     _name_label = [UILabel new];
     _name_label.font = [UIFont systemFontOfSize:12 weight:UIFontWeightMedium];
@@ -506,7 +510,8 @@
 -(void)setupActionsLayout {
     for (UIButton* button : _action_buttons) {
         button.backgroundColor = [AppColorProvider primaryColor];
-        button.layer.cornerRadius = 12.0;
+        button.layer.cornerRadius = 14.0;
+        button.clipsToBounds = YES;
         button.titleLabel.font = [UIFont systemFontOfSize:14 weight:UIFontWeightSemibold];
     }
 }
@@ -631,7 +636,7 @@ static const NSInteger PROFILE_WATCH_DYNAMICS_CELL_COUNT_LABEL_HEIGHT = 30;
     _indicator_view.layer.maskedCorners = kCALayerMinXMinYCorner | kCALayerMaxXMinYCorner;
     
     _time_label = [UILabel new];
-    _time_label.font = [UIFont systemFontOfSize:12];
+    _time_label.font = [UIFont systemFontOfSize:11.5 weight:UIFontWeightMedium];
     _time_label.transform = CGAffineTransformMakeRotation(-70 * (M_PI / 180));
     
     [self addSubview:_indicator_container_view];
@@ -856,21 +861,21 @@ static size_t PROFILE_WATCH_DYNAMICS_COLLECTION_VIEW_HEIGHT = 200;
     _content_stack_view.axis = UILayoutConstraintAxisVertical;
     _content_stack_view.distribution = UIStackViewDistributionFill;
     _content_stack_view.alignment = UIStackViewAlignmentCenter;
-    _content_stack_view.spacing = 12;
+    _content_stack_view.spacing = 14;
     _content_stack_view.layoutMarginsRelativeArrangement = YES;
-    _content_stack_view.directionalLayoutMargins = NSDirectionalEdgeInsetsMake(18, 16, 24, 16);
+    _content_stack_view.directionalLayoutMargins = NSDirectionalEdgeInsetsMake(20, 16, 28, 16);
     
     _avatar_image_view = [LoadableImageView new];
     _avatar_image_view.clipsToBounds = YES;
-    _avatar_image_view.layer.cornerRadius = 26;
+    _avatar_image_view.layer.cornerRadius = 30;
     
     _username_label = [UILabel new];
-    _username_label.font = [UIFont systemFontOfSize:24 weight:UIFontWeightBold];
+    _username_label.font = [UIFont systemFontOfSize:25 weight:UIFontWeightBold];
     _username_label.textAlignment = NSTextAlignmentCenter;
     
     _custom_status_label = [UILabel new];
     _custom_status_label.numberOfLines = 0;
-    _custom_status_label.font = [UIFont systemFontOfSize:14];
+    _custom_status_label.font = [UIFont systemFontOfSize:14 weight:UIFontWeightMedium];
     _custom_status_label.textAlignment = NSTextAlignmentCenter;
     
     NSMutableArray<NSLayoutConstraint*>* optional_constraints = [NSMutableArray arrayWithCapacity:3];
@@ -911,7 +916,7 @@ static size_t PROFILE_WATCH_DYNAMICS_COLLECTION_VIEW_HEIGHT = 200;
     _named_sections_view.axis = UILayoutConstraintAxisVertical;
     _named_sections_view.distribution = UIStackViewDistributionEqualSpacing;
     _named_sections_view.alignment = UIStackViewAlignmentFill;
-    _named_sections_view.spacing = 16;
+    _named_sections_view.spacing = 20;
     _named_sections_view.layoutMargins = UIEdgeInsetsMake(0, 0, 0, 0);
     
     [_scroll_view addSubview:_content_stack_view];
@@ -946,7 +951,7 @@ static size_t PROFILE_WATCH_DYNAMICS_COLLECTION_VIEW_HEIGHT = 200;
         [_avatar_image_view.widthAnchor constraintEqualToConstant:88],
         
         [_roles_view.heightAnchor constraintEqualToConstant:44],
-        [_stats_view.heightAnchor constraintEqualToConstant:78],
+        [_stats_view.heightAnchor constraintEqualToConstant:82],
         [_roles_view.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
         [_username_label.widthAnchor constraintLessThanOrEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
         [_custom_status_label.widthAnchor constraintLessThanOrEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
