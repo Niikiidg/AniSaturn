@@ -498,6 +498,7 @@
     
     _recomended_view_controller = [[ReleasesCollectionViewController alloc] initWithAxis:UICollectionViewScrollDirectionHorizontal];
     _recomended_view_controller.is_container_view_controller = YES;
+    _recomended_view_controller.showsReleaseMetadata = NO;
     [self addChildViewController:_recomended_view_controller];
     
     _recomended_section_view = [[NamedSectionView alloc] initWithName:NSLocalizedString(@"app.discover.recomended", "") view:_recomended_view_controller.view];
@@ -505,6 +506,7 @@
     
     _discussing_view_controller = [[ReleasesCollectionViewController alloc] initWithAxis:UICollectionViewScrollDirectionHorizontal];
     _discussing_view_controller.is_container_view_controller = YES;
+    _discussing_view_controller.showsReleaseMetadata = NO;
     [self addChildViewController:_discussing_view_controller];
     
     _discussing_section_view = [[NamedSectionView alloc] initWithName:NSLocalizedString(@"app.discover.discussing", "") view:_discussing_view_controller.view];
@@ -512,6 +514,7 @@
     
     _watching_view_controller = [[ReleasesCollectionViewController alloc] initWithAxis:UICollectionViewScrollDirectionHorizontal];
     _watching_view_controller.is_container_view_controller = YES;
+    _watching_view_controller.showsReleaseMetadata = NO;
     [self addChildViewController:_watching_view_controller];
     
     _watching_section_view = [[NamedSectionView alloc] initWithName:NSLocalizedString(@"app.discover.watching", "") view:_watching_view_controller.view];
