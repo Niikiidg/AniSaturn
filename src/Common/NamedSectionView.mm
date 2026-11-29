@@ -46,9 +46,13 @@
 -(void)setup {
     _name_label = [UILabel new];
     _name_label.text = _name;
-    _name_label.font = [UIFont systemFontOfSize:22];
-    
+    _name_label.font = [UIFont systemFontOfSize:20 weight:UIFontWeightSemibold];
+
     _show_all_button = [UIButton new];
+    _show_all_button.titleLabel.font = [UIFont systemFontOfSize:12 weight:UIFontWeightSemibold];
+    _show_all_button.contentEdgeInsets = UIEdgeInsetsMake(5, 10, 5, 10);
+    _show_all_button.layer.cornerRadius = 10;
+    _show_all_button.layer.borderWidth = 1.0 / UIScreen.mainScreen.scale;
     [_show_all_button setTitle:NSLocalizedString(@"app.common.named_section.show_all", "") forState:UIControlStateNormal];
     [_show_all_button addTarget:self action:@selector(onShowAllButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
     
@@ -75,6 +79,8 @@
 -(void)setupLayout {
     self.backgroundColor = [AppColorProvider backgroundColor];
     _name_label.textColor = [AppColorProvider textColor];
+    _show_all_button.backgroundColor = [AppColorProvider foregroundColor1];
+    _show_all_button.layer.borderColor = [AppColorProvider foregroundColor2].CGColor;
     [_show_all_button setTitleColor:[AppColorProvider primaryColor] forState:UIControlStateNormal];
 }
 
