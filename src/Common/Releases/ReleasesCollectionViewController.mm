@@ -245,6 +245,7 @@
     
     _axis = axis;
     _axis_item_count = 1;
+    _showsReleaseMetadata = YES;
     
     return self;
 }
@@ -407,7 +408,7 @@
     [cell setShowsEpisodeCount:YES];
     [cell setReleaseDate:TO_NSSTRING(release->release_date)];
     [cell setGenres:TO_NSSTRING(release->genres)];
-    [cell setShowsReleaseMetadata:_axis != UICollectionViewScrollDirectionHorizontal];
+    [cell setShowsReleaseMetadata:_showsReleaseMetadata];
     [cell setCompactGenres:_axis == UICollectionViewScrollDirectionHorizontal];
     [cell setRating:release->grade];
     [cell setListStatus:release->profile_list_status];
