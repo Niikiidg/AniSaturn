@@ -203,8 +203,25 @@
 -(void)setDiscoverStyleEnabled:(BOOL)enabled {
     self.layer.cornerRadius = enabled ? 14 : 8;
     _title_label.font = enabled ? [UIFont systemFontOfSize:20 weight:UIFontWeightBold] : [UIFont systemFontOfSize:24];
-    _comment_count_badge.layer.cornerRadius = enabled ? 9 : 8;
-    _bookmark_count_badge.layer.cornerRadius = enabled ? 9 : 8;
+
+    NSArray<CollectionInfoBadge*>* badges = @[_comment_count_badge, _bookmark_count_badge];
+    for (CollectionInfoBadge* badge in badges) {
+        badge.layer.cornerRadius = enabled ? 10 : 8;
+        badge.layer.borderWidth = enabled ? 0.7 : 0;
+        badge.layer.borderColor = enabled ? [[AppColorProvider textColor] colorWithAlphaComponent:0.12].CGColor : UIColor.clearColor.CGColor;
+        badge.backgroundColor = enabled
+            ? [[AppColorProvider foregroundColor1] colorWithAlphaComponent:0.94]
+            : [[AppColorProvider foregroundColor1] colorWithAlphaComponent:0.85];
+        badge.layoutMargins = enabled ? UIEdgeInsetsMake(4, 8, 4, 8) : UIEdgeInsetsMake(5, 8, 5, 8);
+        badge.stack_view.spacing = enabled ? 6 : 5;
+        badge.name_label.font = enabled
+            ? [UIFont systemFontOfSize:12 weight:UIFontWeightSemibold]
+            : [UIFont systemFontOfSize:17];
+        badge.image_view.preferredSymbolConfiguration = enabled
+            ? [UIImageSymbolConfiguration configurationWithPointSize:11 weight:UIImageSymbolWeightMedium]
+            : nil;
+        badge.image_view.contentMode = UIViewContentModeScaleAspectFit;
+    }
 }
 
 -(void)setImageUrl:(NSURL*)image_url {
