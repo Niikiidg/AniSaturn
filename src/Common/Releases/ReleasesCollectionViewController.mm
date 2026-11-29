@@ -72,7 +72,7 @@
     _release_date_label.font = [UIFont systemFontOfSize:10 weight:UIFontWeightRegular];
     _release_date_label.numberOfLines = 1;
     _release_date_label.hidden = YES;
-    _episode_count_label.font = [UIFont systemFontOfSize:11 weight:UIFontWeightMedium];
+    _episode_count_label.font = [UIFont systemFontOfSize:12.5 weight:UIFontWeightSemibold];
     _episode_count_label.numberOfLines = 1;
 
     _genres_label = [UILabel new];
@@ -131,18 +131,17 @@
         [_title_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
         [_title_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
 
-        [_episode_count_label.topAnchor constraintEqualToAnchor:_title_label.bottomAnchor constant:4],
-        [_episode_count_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
-        [_episode_count_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
-
-        [_release_date_label.topAnchor constraintEqualToAnchor:_episode_count_label.bottomAnchor constant:3],
+        [_episode_count_label.topAnchor constraintEqualToAnchor:_genres_label.bottomAnchor constant:3],
+        [_release_date_label.topAnchor constraintEqualToAnchor:_title_label.bottomAnchor constant:4],
         [_release_date_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
         [_release_date_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
 
         [_genres_label.topAnchor constraintEqualToAnchor:_release_date_label.bottomAnchor constant:3],
         [_genres_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
         [_genres_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
-        [_genres_label.bottomAnchor constraintLessThanOrEqualToAnchor:self.contentView.layoutMarginsGuide.bottomAnchor],
+        [_episode_count_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
+        [_episode_count_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
+        [_episode_count_label.bottomAnchor constraintLessThanOrEqualToAnchor:self.contentView.layoutMarginsGuide.bottomAnchor],
     ]];
 }
 -(void)setupLayout {
@@ -401,7 +400,7 @@
     [cell setImageUrl:image_url];
     [cell setTitle:TO_NSSTRING(release->title_ru)];
     [cell setSetEpisodeCount:episode_count];
-    [cell setShowsEpisodeCount:_axis != UICollectionViewScrollDirectionHorizontal];
+    [cell setShowsEpisodeCount:YES];
     [cell setReleaseDate:TO_NSSTRING(release->release_date)];
     [cell setGenres:TO_NSSTRING(release->genres)];
     [cell setCompactGenres:_axis == UICollectionViewScrollDirectionHorizontal];
