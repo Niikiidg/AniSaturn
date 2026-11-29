@@ -12,6 +12,7 @@
 #import "StringCvt.h"
 
 @interface ReleaseTableViewCell ()
+@property(nonatomic, retain) UIView* card_background_view;
 @property(nonatomic, retain) LoadableImageView* image_view;
 @property(nonatomic, retain) UILabel* title_label;
 @property(nonatomic, retain) UILabel* description_label;
@@ -24,7 +25,7 @@
 
 @implementation ReleaseTableViewCell
 
-static const CGFloat RATING_BADGE_HEIGHT = 35;
+static const CGFloat RATING_BADGE_HEIGHT = 27;
 
 +(NSString*)getIdentifier {
     return @"ReleaseTableViewCell";
@@ -55,35 +56,53 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
 }
 
 -(void)setup {
+    self.selectionStyle = UITableViewCellSelectionStyleNone;
+    self.backgroundColor = [UIColor clearColor];
+    self.contentView.backgroundColor = [UIColor clearColor];
+    self.contentView.layoutMargins = UIEdgeInsetsMake(10, 18, 10, 18);
+
+    _card_background_view = [UIView new];
+    _card_background_view.layer.cornerRadius = 16;
+    _card_background_view.layer.borderWidth = 1.0 / UIScreen.mainScreen.scale;
+    _card_background_view.clipsToBounds = YES;
+
     _image_view = [LoadableImageView new];
-    _image_view.layer.cornerRadius = 8;
+    _image_view.layer.cornerRadius = 14;
     _image_view.clipsToBounds = YES;
     _image_view.contentMode = UIViewContentModeScaleAspectFill;
     _image_view.directionalLayoutMargins = NSDirectionalEdgeInsetsMake(10, 0, 10, 0);
     
     _title_label = [UILabel new];
     _title_label.numberOfLines = 2;
-    _title_label.font = [UIFont boldSystemFontOfSize:_title_label.font.pointSize];
-    
+    _title_label.font = [UIFont systemFontOfSize:14.5 weight:UIFontWeightSemibold];
+    _title_label.lineBreakMode = NSLineBreakByTruncatingTail;
+
     _ep_count_label = [UILabel new];
+    _ep_count_label.font = [UIFont systemFontOfSize:12.5 weight:UIFontWeightSemibold];
+    _ep_count_label.numberOfLines = 1;
     _release_date_label = [UILabel new];
-    _release_date_label.font = [UIFont systemFontOfSize:11];
+    _release_date_label.font = [UIFont systemFontOfSize:11 weight:UIFontWeightMedium];
     _release_date_label.numberOfLines = 1;
     _release_date_label.hidden = YES;
 
     _genres_label = [UILabel new];
-    _genres_label.font = [UIFont systemFontOfSize:12];
+    _genres_label.font = [UIFont systemFontOfSize:11.5 weight:UIFontWeightMedium];
     _genres_label.numberOfLines = 2;
-    
+    _genres_label.lineBreakMode = NSLineBreakByTruncatingTail;
+
     _description_label = [UILabel new];
-    _description_label.numberOfLines = -1;
+    _description_label.font = [UIFont systemFontOfSize:11.5 weight:UIFontWeightRegular];
+    _description_label.numberOfLines = 2;
+    _description_label.lineBreakMode = NSLineBreakByTruncatingTail;
     
     _rating_label = [UILabel new];
-    _rating_label.layer.cornerRadius = RATING_BADGE_HEIGHT / 2;
+    _rating_label.layer.cornerRadius = 9;
+    _rating_label.font = [UIFont systemFontOfSize:12 weight:UIFontWeightBold];
     _rating_label.layer.maskedCorners = kCALayerMinXMinYCorner | kCALayerMaxXMinYCorner | kCALayerMinXMaxYCorner;
     _rating_label.layer.masksToBounds = YES;
     _rating_label.textAlignment = NSTextAlignmentCenter;
     
+    [self.contentView addSubview:_card_background_view];
     [self.contentView addSubview:_image_view];
     [self.contentView addSubview:_title_label];
     [self.contentView addSubview:_ep_count_label];
@@ -92,6 +111,7 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
     [self.contentView addSubview:_description_label];
     [_image_view addSubview:_rating_label];
     
+    _card_background_view.translatesAutoresizingMaskIntoConstraints = NO;
     _image_view.translatesAutoresizingMaskIntoConstraints = NO;
     _title_label.translatesAutoresizingMaskIntoConstraints = NO;
     _ep_count_label.translatesAutoresizingMaskIntoConstraints = NO;
@@ -100,6 +120,11 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
     _description_label.translatesAutoresizingMaskIntoConstraints = NO;
     _rating_label.translatesAutoresizingMaskIntoConstraints = NO;
     [NSLayoutConstraint activateConstraints:@[
+        [_card_background_view.topAnchor constraintEqualToAnchor:self.contentView.topAnchor constant:6],
+        [_card_background_view.leadingAnchor constraintEqualToAnchor:self.contentView.leadingAnchor constant:8],
+        [_card_background_view.trailingAnchor constraintEqualToAnchor:self.contentView.trailingAnchor constant:-8],
+        [_card_background_view.bottomAnchor constraintEqualToAnchor:self.contentView.bottomAnchor constant:-6],
+
         [_image_view.centerYAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.centerYAnchor],
         [_image_view.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
         [_image_view.heightAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.heightAnchor multiplier:0.93],
@@ -107,7 +132,7 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
         
         [_title_label.topAnchor constraintEqualToAnchor:_image_view.topAnchor],
         [_title_label.leadingAnchor constraintEqualToAnchor:_image_view.trailingAnchor constant:15],
-        [_title_label.trailingAnchor constraintLessThanOrEqualToAnchor:self.layoutMarginsGuide.trailingAnchor],
+        [_title_label.trailingAnchor constraintLessThanOrEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
         
         [_ep_count_label.topAnchor constraintEqualToAnchor:_title_label.bottomAnchor constant:5],
         [_ep_count_label.leadingAnchor constraintEqualToAnchor:_title_label.leadingAnchor],
@@ -128,12 +153,14 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
         
         [_rating_label.trailingAnchor constraintEqualToAnchor:_image_view.trailingAnchor],
         [_rating_label.heightAnchor constraintEqualToConstant:RATING_BADGE_HEIGHT],
-        [_rating_label.widthAnchor constraintEqualToAnchor:_rating_label.heightAnchor],
+        [_rating_label.widthAnchor constraintEqualToConstant:44],
         [_rating_label.bottomAnchor constraintEqualToAnchor:_image_view.bottomAnchor],
     ]];
 }
 
 -(void)setupLayout {
+    _card_background_view.backgroundColor = [AppColorProvider foregroundColor1];
+    _card_background_view.layer.borderColor = [AppColorProvider foregroundColor2].CGColor;
     _image_view.backgroundColor = [AppColorProvider foregroundColor1];
     _title_label.textColor = [AppColorProvider textColor];
     _description_label.textColor = [AppColorProvider textSecondaryColor];
