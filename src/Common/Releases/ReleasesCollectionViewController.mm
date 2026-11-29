@@ -19,6 +19,7 @@
 @property(nonatomic, retain) LoadableImageView* image_view;
 @property(nonatomic, retain) UILabel* title_label;
 @property(nonatomic, retain) UILabel* episode_count_label;
+@property(nonatomic, retain) NSLayoutConstraint* episode_count_height_constraint;
 @property(nonatomic, retain) UILabel* release_date_label;
 @property(nonatomic, retain) UILabel* genres_label;
 @property(nonatomic, retain) UILabel* rating_badge_label;
@@ -76,7 +77,7 @@
 
     _genres_label = [UILabel new];
     _genres_label.font = [UIFont systemFontOfSize:10 weight:UIFontWeightRegular];
-    _genres_label.numberOfLines = 2;
+    _genres_label.numberOfLines = 1;
     _genres_label.lineBreakMode = NSLineBreakByTruncatingTail;
 
     _rating_badge_label = [UILabel new];
@@ -114,7 +115,7 @@
         [_image_view.topAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.topAnchor],
         [_image_view.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
         [_image_view.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
-        [_image_view.heightAnchor constraintEqualToConstant:204],
+        [_image_view.heightAnchor constraintEqualToConstant:184],
 
         [_rating_badge_label.trailingAnchor constraintEqualToAnchor:_image_view.trailingAnchor constant:-8],
         [_rating_badge_label.bottomAnchor constraintEqualToAnchor:_image_view.bottomAnchor constant:-8],
@@ -163,6 +164,13 @@
 }
 -(void)setSetEpisodeCount:(NSString*)episode_count {
     _episode_count_label.text = episode_count;
+}
+-(void)setShowsEpisodeCount:(BOOL)shows_episode_count {
+    _episode_count_label.hidden = !shows_episode_count;
+    if (!_episode_count_height_constraint) {
+        _episode_count_height_constraint = [_episode_count_label.heightAnchor constraintEqualToConstant:0];
+    }
+    _episode_count_height_constraint.active = !shows_episode_count;
 }
 -(void)setReleaseDate:(NSString*)release_date {
     NSString* value = [release_date stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
@@ -390,6 +398,7 @@
     [cell setImageUrl:image_url];
     [cell setTitle:TO_NSSTRING(release->title_ru)];
     [cell setSetEpisodeCount:episode_count];
+    [cell setShowsEpisodeCount:_axis != UICollectionViewScrollDirectionHorizontal];
     [cell setReleaseDate:TO_NSSTRING(release->release_date)];
     [cell setGenres:TO_NSSTRING(release->genres)];
     [cell setRating:release->grade];
