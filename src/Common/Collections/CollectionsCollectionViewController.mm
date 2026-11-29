@@ -32,7 +32,6 @@
 @property(nonatomic, retain) CollectionInfoBadge* comment_count_badge;
 @property(nonatomic, retain) CollectionInfoBadge* bookmark_count_badge;
 @property(nonatomic, retain) CAGradientLayer* gradient_layer;
-@property(nonatomic) BOOL discover_style_enabled;
 
 @end
 
@@ -44,6 +43,7 @@
 @property(nonatomic, retain) UICollectionView* collection_view;
 @property(nonatomic, retain) UIRefreshControl* refresh_control;
 @property(nonatomic, retain) UILabel* empty_label;
+@property(nonatomic) BOOL discover_style_enabled;
 
 @end
 
