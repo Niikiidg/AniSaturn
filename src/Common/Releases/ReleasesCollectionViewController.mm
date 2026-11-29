@@ -257,6 +257,7 @@
     _data_provider.delegate = self;
     _axis = axis;
     _axis_item_count = 1;
+    _showsReleaseMetadata = YES;
     
     return self;
 }
@@ -268,6 +269,7 @@
     _data_provider.delegate = self;
     _axis = axis;
     _axis_item_count = 1;
+    _showsReleaseMetadata = YES;
     
     return self;
 }
