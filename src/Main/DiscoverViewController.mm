@@ -525,6 +525,7 @@
     
     _collections_view_controller = [[CollectionsCollectionViewController alloc] initWithAxis:UICollectionViewScrollDirectionHorizontal];
     _collections_view_controller.is_container_view_controller = YES;
+    [_collections_view_controller setDiscoverStyleEnabled:YES];
     [self addChildViewController:_collections_view_controller];
     
     _collections_section_view = [[NamedSectionView alloc] initWithName:NSLocalizedString(@"app.discover.week_collections", "") view:_collections_view_controller.view];
