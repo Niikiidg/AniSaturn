@@ -297,7 +297,7 @@
 }
 
 -(void)setup {
-    self.layer.cornerRadius = 16;
+    self.layer.cornerRadius = 15;
     self.layer.borderWidth = 1.0 / UIScreen.mainScreen.scale;
     self.layer.borderColor = [AppColorProvider foregroundColor2].CGColor;
     self.clipsToBounds = YES;
@@ -314,10 +314,10 @@
     [NSLayoutConstraint activateConstraints:@[
         [_image_view.leadingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.leadingAnchor],
         [_image_view.centerYAnchor constraintEqualToAnchor:self.layoutMarginsGuide.centerYAnchor],
-        [_image_view.widthAnchor constraintEqualToConstant:22],
-        [_image_view.heightAnchor constraintEqualToConstant:22],
+        [_image_view.widthAnchor constraintEqualToConstant:34],
+        [_image_view.heightAnchor constraintEqualToConstant:34],
         
-        [_name_label.leadingAnchor constraintEqualToAnchor:_image_view.trailingAnchor constant:12],
+        [_name_label.leadingAnchor constraintEqualToAnchor:_image_view.trailingAnchor constant:10],
         [_name_label.centerYAnchor constraintEqualToAnchor:self.layoutMarginsGuide.centerYAnchor],
         [_name_label.trailingAnchor constraintLessThanOrEqualToAnchor:self.layoutMarginsGuide.trailingAnchor]
     ]];
@@ -326,8 +326,12 @@
 -(void)setupLayout {
     self.backgroundColor = [AppColorProvider foregroundColor1];
     _image_view.tintColor = [AppColorProvider primaryColor];
+    _image_view.backgroundColor = [AppColorProvider foregroundColor2];
+    _image_view.contentMode = UIViewContentModeCenter;
+    _image_view.layer.cornerRadius = 10.0;
+    _image_view.clipsToBounds = YES;
     _name_label.textColor = [AppColorProvider textColor];
-    _name_label.font = [UIFont systemFontOfSize:15 weight:UIFontWeightSemibold];
+    _name_label.font = [UIFont systemFontOfSize:14 weight:UIFontWeightSemibold];
 }
 
 -(void)setName:(NSString *)name {
@@ -356,8 +360,8 @@
     UICollectionViewFlowLayout* layout = [UICollectionViewFlowLayout new];
     layout.scrollDirection = UICollectionViewScrollDirectionVertical;
     layout.sectionInset = UIEdgeInsetsMake(8, 0, 8, 0);
-    layout.minimumLineSpacing = 10;
-    layout.minimumInteritemSpacing = 10;
+    layout.minimumLineSpacing = 12;
+    layout.minimumInteritemSpacing = 12;
     _options_collection_view = [[UICollectionView alloc] initWithFrame:CGRectZero collectionViewLayout:layout];;
     [_options_collection_view registerClass:DiscoverOptionsCollectionViewCell.class forCellWithReuseIdentifier:[DiscoverOptionsCollectionViewCell getIdentifier]];;
     _options_collection_view.dataSource = self;
@@ -390,7 +394,7 @@
 }
 
 -(CGSize)collectionView:(UICollectionView *)collection_view layout:(UICollectionViewLayout *)collection_view_layout sizeForItemAtIndexPath:(NSIndexPath *)index_path {
-    return CGSizeMake((collection_view.frame.size.width - 10) / 2, 54);
+    return CGSizeMake((collection_view.frame.size.width - 12) / 2, 58);
 }
 
 -(UICollectionViewCell*)collectionView:(UICollectionView *)collection_view cellForItemAtIndexPath:(NSIndexPath *)index_path {
@@ -485,7 +489,7 @@
     _content_stack_view.layoutMargins = UIEdgeInsetsZero;
     
     _interesting_view = [DiscoverInterestingView new];
-    _interesting_view.layoutMargins = UIEdgeInsetsMake(0, 16, 0, 16);
+    _interesting_view.layoutMargins = UIEdgeInsetsMake(8, 16, 0, 16);
     _interesting_view.delegate = self;
     
     _options_view = [DiscoverOptionsView new];
@@ -531,7 +535,7 @@
 
     _scroll_view.alwaysBounceVertical = YES;
     _scroll_view.showsVerticalScrollIndicator = NO;
-    _scroll_view.contentInset = UIEdgeInsetsMake(0, 0, 20, 0);
+    _scroll_view.contentInset = UIEdgeInsetsMake(0, 0, 28, 0);
 
     [self.view addSubview:_scroll_view];
     [_scroll_view addSubview:_content_stack_view];
@@ -565,7 +569,7 @@
         [_content_stack_view.bottomAnchor constraintEqualToAnchor:_scroll_view.bottomAnchor],
         
         [_interesting_view.widthAnchor constraintEqualToAnchor:_content_stack_view.widthAnchor],
-        [_interesting_view.heightAnchor constraintEqualToConstant:200],
+        [_interesting_view.heightAnchor constraintEqualToConstant:210],
         [_options_view.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
         [_recomended_section_view.widthAnchor constraintEqualToAnchor:_content_stack_view.widthAnchor],
         [_recomended_section_view.heightAnchor constraintEqualToConstant:290],
