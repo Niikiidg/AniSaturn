@@ -32,6 +32,7 @@
 @property(nonatomic, retain) CollectionInfoBadge* comment_count_badge;
 @property(nonatomic, retain) CollectionInfoBadge* bookmark_count_badge;
 @property(nonatomic, retain) CAGradientLayer* gradient_layer;
+@property(nonatomic) BOOL discover_style_enabled;
 
 @end
 
@@ -199,6 +200,13 @@
     _gradient_layer.colors = @[(id)[UIColor clearColor].CGColor, (id)[AppColorProvider backgroundColor].CGColor];
 }
 
+-(void)setDiscoverStyleEnabled:(BOOL)enabled {
+    self.layer.cornerRadius = enabled ? 14 : 8;
+    _title_label.font = enabled ? [UIFont systemFontOfSize:20 weight:UIFontWeightBold] : [UIFont systemFontOfSize:24];
+    _comment_count_badge.layer.cornerRadius = enabled ? 9 : 8;
+    _bookmark_count_badge.layer.cornerRadius = enabled ? 9 : 8;
+}
+
 -(void)setImageUrl:(NSURL*)image_url {
     [_image_view tryLoadImageWithURL:image_url];
 }
@@ -312,6 +320,11 @@
     // TODO
 }
 
+-(void)setDiscoverStyleEnabled:(BOOL)enabled {
+    _discover_style_enabled = enabled;
+    [_collection_view reloadData];
+}
+
 -(void)setPages:(anixart::Pageable<anixart::Collection>::UPtr)pages {
     [_data_provider setPages:std::move(pages)];
 }
@@ -365,6 +378,7 @@
     anixart::Collection::Ptr collection = [_data_provider getCollectionAtIndex:index];
     NSURL* image_url = [NSURL URLWithString:TO_NSSTRING(collection->image_url)];
     
+    [cell setDiscoverStyleEnabled:_discover_style_enabled];
     [cell setImageUrl:image_url];
     [cell setTitle:TO_NSSTRING(collection->title)];
     [cell setCommentCount:collection->comment_count];
