@@ -188,7 +188,7 @@
     } else {
         NSDateFormatter* formatter = [NSDateFormatter new];
         formatter.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"ru_RU"];
-        formatter.timeZone = [NSTimeZone localTimeZone];
+        formatter.timeZone = [NSTimeZone timeZoneForSecondsFromGMT:0];
         formatter.dateFormat = @"d MMMM yyyy";
         _release_date_label.text = [formatter stringFromDate:date];
     }
