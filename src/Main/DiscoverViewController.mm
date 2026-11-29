@@ -119,11 +119,11 @@
 }
 
 -(void)setup {
-    self.layer.cornerRadius = 18.0;
+    self.layer.cornerRadius = 20.0;
     self.layer.masksToBounds = YES;
     self.layer.borderWidth = 1.0 / UIScreen.mainScreen.scale;
     self.layer.borderColor = [AppColorProvider foregroundColor2].CGColor;
-    self.layoutMargins = UIEdgeInsetsMake(12, 16, 14, 16);
+    self.layoutMargins = UIEdgeInsetsMake(14, 16, 16, 16);
     
     _gradient_layer = [CAGradientLayer layer];
     _gradient_layer.startPoint = CGPointMake(0, 0.3);
@@ -132,11 +132,11 @@
     _image_view = [LoadableImageView new];
 
     _title_label = [UILabel new];
-    _title_label.font = [UIFont systemFontOfSize:18 weight:UIFontWeightBold];
+    _title_label.font = [UIFont systemFontOfSize:19 weight:UIFontWeightBold];
     _title_label.numberOfLines = 2;
     
     _description_label = [UILabel new];
-    _description_label.font = [UIFont systemFontOfSize:13 weight:UIFontWeightMedium];
+    _description_label.font = [UIFont systemFontOfSize:12 weight:UIFontWeightMedium];
     _description_label.numberOfLines = 2;
     
     [self.layer addSublayer:_gradient_layer];
@@ -161,7 +161,7 @@
     self.backgroundColor = [AppColorProvider foregroundColor1];
     _gradient_layer.colors = @[
         (id)[UIColor colorWithWhite:0 alpha:0.02].CGColor,
-        (id)[UIColor colorWithWhite:0 alpha:0.82].CGColor
+        (id)[UIColor colorWithWhite:0 alpha:0.86].CGColor
     ];
     _gradient_layer.locations = @[@0.28, @1.0];
     _image_view.backgroundColor = [UIColor clearColor];
@@ -297,7 +297,7 @@
 }
 
 -(void)setup {
-    self.layer.cornerRadius = 15;
+    self.layer.cornerRadius = 16;
     self.layer.borderWidth = 1.0 / UIScreen.mainScreen.scale;
     self.layer.borderColor = [AppColorProvider foregroundColor2].CGColor;
     self.clipsToBounds = YES;
@@ -314,8 +314,8 @@
     [NSLayoutConstraint activateConstraints:@[
         [_image_view.leadingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.leadingAnchor],
         [_image_view.centerYAnchor constraintEqualToAnchor:self.layoutMarginsGuide.centerYAnchor],
-        [_image_view.widthAnchor constraintEqualToConstant:34],
-        [_image_view.heightAnchor constraintEqualToConstant:34],
+        [_image_view.widthAnchor constraintEqualToConstant:32],
+        [_image_view.heightAnchor constraintEqualToConstant:32],
         
         [_name_label.leadingAnchor constraintEqualToAnchor:_image_view.trailingAnchor constant:10],
         [_name_label.centerYAnchor constraintEqualToAnchor:self.layoutMarginsGuide.centerYAnchor],
@@ -331,7 +331,7 @@
     _image_view.layer.cornerRadius = 10.0;
     _image_view.clipsToBounds = YES;
     _name_label.textColor = [AppColorProvider textColor];
-    _name_label.font = [UIFont systemFontOfSize:14 weight:UIFontWeightSemibold];
+    _name_label.font = [UIFont systemFontOfSize:13 weight:UIFontWeightSemibold];
 }
 
 -(void)setName:(NSString *)name {
@@ -359,9 +359,9 @@
 -(void)setup {
     UICollectionViewFlowLayout* layout = [UICollectionViewFlowLayout new];
     layout.scrollDirection = UICollectionViewScrollDirectionVertical;
-    layout.sectionInset = UIEdgeInsetsMake(8, 0, 8, 0);
-    layout.minimumLineSpacing = 12;
-    layout.minimumInteritemSpacing = 12;
+    layout.sectionInset = UIEdgeInsetsMake(6, 0, 6, 0);
+    layout.minimumLineSpacing = 10;
+    layout.minimumInteritemSpacing = 10;
     _options_collection_view = [[UICollectionView alloc] initWithFrame:CGRectZero collectionViewLayout:layout];;
     [_options_collection_view registerClass:DiscoverOptionsCollectionViewCell.class forCellWithReuseIdentifier:[DiscoverOptionsCollectionViewCell getIdentifier]];;
     _options_collection_view.dataSource = self;
@@ -394,7 +394,7 @@
 }
 
 -(CGSize)collectionView:(UICollectionView *)collection_view layout:(UICollectionViewLayout *)collection_view_layout sizeForItemAtIndexPath:(NSIndexPath *)index_path {
-    return CGSizeMake((collection_view.frame.size.width - 12) / 2, 58);
+    return CGSizeMake((collection_view.frame.size.width - 10) / 2, 56);
 }
 
 -(UICollectionViewCell*)collectionView:(UICollectionView *)collection_view cellForItemAtIndexPath:(NSIndexPath *)index_path {
@@ -485,7 +485,7 @@
     _content_stack_view.axis = UILayoutConstraintAxisVertical;
     _content_stack_view.distribution = UIStackViewDistributionFill;
     _content_stack_view.alignment = UIStackViewAlignmentFill;
-    _content_stack_view.spacing = 18;
+    _content_stack_view.spacing = 20;
     _content_stack_view.layoutMargins = UIEdgeInsetsZero;
     
     _interesting_view = [DiscoverInterestingView new];
@@ -501,7 +501,7 @@
     [self addChildViewController:_recomended_view_controller];
     
     _recomended_section_view = [[NamedSectionView alloc] initWithName:NSLocalizedString(@"app.discover.recomended", "") view:_recomended_view_controller.view];
-    _recomended_section_view.layoutMargins = UIEdgeInsetsMake(12, 16, 0, 16);
+    _recomended_section_view.layoutMargins = UIEdgeInsetsMake(14, 16, 0, 16);
     
     _discussing_view_controller = [[ReleasesCollectionViewController alloc] initWithAxis:UICollectionViewScrollDirectionHorizontal];
     _discussing_view_controller.is_container_view_controller = YES;
@@ -569,7 +569,7 @@
         [_content_stack_view.bottomAnchor constraintEqualToAnchor:_scroll_view.bottomAnchor],
         
         [_interesting_view.widthAnchor constraintEqualToAnchor:_content_stack_view.widthAnchor],
-        [_interesting_view.heightAnchor constraintEqualToConstant:210],
+        [_interesting_view.heightAnchor constraintEqualToConstant:200],
         [_options_view.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
         [_recomended_section_view.widthAnchor constraintEqualToAnchor:_content_stack_view.widthAnchor],
         [_recomended_section_view.heightAnchor constraintEqualToConstant:290],
