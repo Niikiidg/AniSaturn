@@ -306,8 +306,12 @@
 }
 
 -(void)setupLayout {
+    self.backgroundColor = [AppColorProvider foregroundColor1];
+    self.layer.cornerRadius = 10.0;
+    self.layoutMargins = UIEdgeInsetsMake(8, 10, 8, 10);
     _image_view.tintColor = [AppColorProvider textSecondaryColor];
     _content_label.textColor = [AppColorProvider textColor];
+    _content_label.font = [UIFont systemFontOfSize:14];
 }
 
 -(void)setContent:(NSString*)content {
@@ -837,18 +841,18 @@
     _content_stack_view.axis = UILayoutConstraintAxisVertical;
     _content_stack_view.distribution = UIStackViewDistributionEqualSpacing;
     _content_stack_view.alignment = UIStackViewAlignmentCenter;
-    _content_stack_view.spacing = 7;
-    _content_stack_view.directionalLayoutMargins = NSDirectionalEdgeInsetsMake(0, 10, 0, 10);
+    _content_stack_view.spacing = 11;
+    _content_stack_view.directionalLayoutMargins = NSDirectionalEdgeInsetsMake(12, 16, 24, 16);
     
     _release_image_view = [LoadableImageView new];
-    _release_image_view.layer.cornerRadius = 13.0;
+    _release_image_view.layer.cornerRadius = 16.0;
     _release_image_view.layer.masksToBounds = YES;
     _release_image_view.contentMode = UIViewContentModeScaleAspectFill;
 
     _title_label = [UILabel new];
     _title_label.numberOfLines = 0;
 
-    [_title_label setFont:[UIFont boldSystemFontOfSize:22]];
+    [_title_label setFont:[UIFont systemFontOfSize:24 weight:UIFontWeightBold]];
     
     _orig_title_label = [UILabel new];
     _orig_title_label.numberOfLines = 0;
@@ -857,23 +861,24 @@
     _actions_stack_view.axis = UILayoutConstraintAxisHorizontal;
     _actions_stack_view.distribution = UIStackViewDistributionEqualCentering;
     _actions_stack_view.alignment = UIStackViewAlignmentFill;
-    _actions_stack_view.layoutMargins = UIEdgeInsetsMake(8, 0, 8, 0);
+    _actions_stack_view.layoutMargins = UIEdgeInsetsMake(4, 0, 4, 0);
     
     _add_list_button = [UIButton new];
     [_add_list_button setImage:[UIImage systemImageNamed:@"chevron.down"] forState:UIControlStateNormal];
     [_add_list_button setMenu:[self makeAddListButtonMenu]];
     _add_list_button.showsMenuAsPrimaryAction = YES;
-    _add_list_button.layer.cornerRadius = 8.0;
+    _add_list_button.layer.cornerRadius = 11.0;
     _add_list_button.contentEdgeInsets = UIEdgeInsetsMake(0, 6, 0, 6);
     
     _bookmark_button = [UIButton new];
     [_bookmark_button addTarget:self action:@selector(onBookmarkButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
-    _bookmark_button.layer.cornerRadius = 8.0;
+    _bookmark_button.layer.cornerRadius = 11.0;
     _bookmark_button.contentEdgeInsets = UIEdgeInsetsMake(0, 6, 0, 6);
     
     _play_button = [UIButton new];
     [_play_button setTitle:NSLocalizedString(@"app.release.play_button.title", "") forState:UIControlStateNormal];
-    _play_button.layer.cornerRadius = 9.0;
+    _play_button.layer.cornerRadius = 13.0;
+    _play_button.titleLabel.font = [UIFont systemFontOfSize:16 weight:UIFontWeightSemibold];
     [_play_button addTarget:self action:@selector(onPlayButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
 
     _note_label = [UILabel new];
@@ -1044,15 +1049,15 @@
         [_content_stack_view.bottomAnchor constraintEqualToAnchor:_scroll_view.bottomAnchor],
 //        [_content_stack_view.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor], // wow, how this expand/collapse effect works??
         
-        [_release_image_view.heightAnchor constraintEqualToConstant:340],
+        [_release_image_view.heightAnchor constraintEqualToConstant:320],
         [_release_image_view.widthAnchor constraintEqualToAnchor:_release_image_view.heightAnchor multiplier:(10. / 16)],
         
-        [_title_label.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor constant:-50],
+        [_title_label.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
 
-        [_orig_title_label.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor constant:-50],
+        [_orig_title_label.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
         
         [_actions_stack_view.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
-        [_actions_stack_view.heightAnchor constraintEqualToConstant:30],
+        [_actions_stack_view.heightAnchor constraintEqualToConstant:42],
         
         [_prod_info_view.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
         [_ep_info_view.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
@@ -1063,7 +1068,7 @@
         [_description_label.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
 
         [_play_button.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
-        [_play_button.heightAnchor constraintEqualToConstant:50],
+        [_play_button.heightAnchor constraintEqualToConstant:52],
         
         [_note_label.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
     ]];
