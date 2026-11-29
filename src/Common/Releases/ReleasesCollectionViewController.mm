@@ -19,6 +19,7 @@
 @property(nonatomic, retain) LoadableImageView* image_view;
 @property(nonatomic, retain) UILabel* title_label;
 @property(nonatomic, retain) UILabel* episode_count_label;
+@property(nonatomic, retain) UILabel* release_date_label;
 @property(nonatomic, retain) UILabel* genres_label;
 @property(nonatomic, retain) UILabel* rating_badge_label;
 @property(nonatomic, retain) UILabel* list_status_label;
@@ -66,6 +67,10 @@
     _title_label.lineBreakMode = NSLineBreakByTruncatingTail;
 
     _episode_count_label = [UILabel new];
+    _release_date_label = [UILabel new];
+    _release_date_label.font = [UIFont systemFontOfSize:10 weight:UIFontWeightRegular];
+    _release_date_label.numberOfLines = 1;
+    _release_date_label.hidden = YES;
     _episode_count_label.font = [UIFont systemFontOfSize:11 weight:UIFontWeightMedium];
     _episode_count_label.numberOfLines = 1;
 
@@ -92,6 +97,7 @@
     [self.contentView addSubview:_image_view];
     [self.contentView addSubview:_title_label];
     [self.contentView addSubview:_episode_count_label];
+    [self.contentView addSubview:_release_date_label];
     [self.contentView addSubview:_genres_label];
     [_image_view addSubview:_rating_badge_label];
     [_image_view addSubview:_list_status_label];
@@ -99,6 +105,7 @@
     _image_view.translatesAutoresizingMaskIntoConstraints = NO;
     _title_label.translatesAutoresizingMaskIntoConstraints = NO;
     _episode_count_label.translatesAutoresizingMaskIntoConstraints = NO;
+    _release_date_label.translatesAutoresizingMaskIntoConstraints = NO;
     _genres_label.translatesAutoresizingMaskIntoConstraints = NO;
     _rating_badge_label.translatesAutoresizingMaskIntoConstraints = NO;
     _list_status_label.translatesAutoresizingMaskIntoConstraints = NO;
@@ -127,7 +134,11 @@
         [_episode_count_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
         [_episode_count_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
 
-        [_genres_label.topAnchor constraintEqualToAnchor:_episode_count_label.bottomAnchor constant:3],
+        [_release_date_label.topAnchor constraintEqualToAnchor:_episode_count_label.bottomAnchor constant:3],
+        [_release_date_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
+        [_release_date_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
+
+        [_genres_label.topAnchor constraintEqualToAnchor:_release_date_label.bottomAnchor constant:3],
         [_genres_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
         [_genres_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
         [_genres_label.bottomAnchor constraintLessThanOrEqualToAnchor:self.contentView.layoutMarginsGuide.bottomAnchor],
@@ -137,6 +148,7 @@
     _image_view.backgroundColor = [AppColorProvider foregroundColor1];
     _title_label.textColor = [AppColorProvider textColor];
     _episode_count_label.textColor = [AppColorProvider textSecondaryColor];
+    _release_date_label.textColor = [AppColorProvider textSecondaryColor];
     _genres_label.textColor = [AppColorProvider textSecondaryColor];
 }
 -(void)layoutSubviews {
@@ -152,6 +164,37 @@
 -(void)setSetEpisodeCount:(NSString*)episode_count {
     _episode_count_label.text = episode_count;
 }
+-(void)setReleaseDate:(NSString*)release_date {
+    NSString* value = [release_date stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    if (value.length == 0) {
+        _release_date_label.text = nil;
+        _release_date_label.hidden = YES;
+        return;
+    }
+
+    NSDate* date = nil;
+    NSArray<NSString*>* formats = @[@"yyyy-MM-dd", @"yyyy-MM-dd'T'HH:mm:ssZZZZZ", @"yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ", @"dd.MM.yyyy"];
+    for (NSString* format in formats) {
+        NSDateFormatter* parser = [NSDateFormatter new];
+        parser.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"];
+        parser.timeZone = [NSTimeZone timeZoneForSecondsFromGMT:0];
+        parser.dateFormat = format;
+        date = [parser dateFromString:value];
+        if (date) break;
+    }
+
+    if (!date) {
+        _release_date_label.text = value;
+    } else {
+        NSDateFormatter* formatter = [NSDateFormatter new];
+        formatter.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"ru_RU"];
+        formatter.timeZone = [NSTimeZone localTimeZone];
+        formatter.dateFormat = @"d MMMM yyyy";
+        _release_date_label.text = [formatter stringFromDate:date];
+    }
+    _release_date_label.hidden = NO;
+}
+
 -(void)setGenres:(NSString*)genres {
     NSString* value = [genres stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
     _genres_label.text = value;
@@ -347,6 +390,7 @@
     [cell setImageUrl:image_url];
     [cell setTitle:TO_NSSTRING(release->title_ru)];
     [cell setSetEpisodeCount:episode_count];
+    [cell setReleaseDate:release->status == anixart::Release::Status::Upcoming ? TO_NSSTRING(release->release_date) : @""];
     [cell setGenres:TO_NSSTRING(release->genres)];
     [cell setRating:release->grade];
     [cell setListStatus:release->profile_list_status];
