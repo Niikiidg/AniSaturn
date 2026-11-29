@@ -20,6 +20,7 @@
 -(void)setShowAllHandler:(void(^)(void))handler;
 
 -(void)setView:(UIView*)view;
+-(void)setDiscoverStyleEnabled:(BOOL)enabled;
 
 @end
 
