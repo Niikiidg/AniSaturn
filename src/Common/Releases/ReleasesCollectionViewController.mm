@@ -77,7 +77,7 @@
 
     _genres_label = [UILabel new];
     _genres_label.font = [UIFont systemFontOfSize:10 weight:UIFontWeightRegular];
-    _genres_label.numberOfLines = 1;
+    _genres_label.numberOfLines = 2;
     _genres_label.lineBreakMode = NSLineBreakByTruncatingTail;
 
     _rating_badge_label = [UILabel new];
@@ -207,6 +207,9 @@
     NSString* value = [genres stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
     _genres_label.text = value;
     _genres_label.hidden = value.length == 0;
+}
+-(void)setCompactGenres:(BOOL)compact {
+    _genres_label.numberOfLines = compact ? 1 : 2;
 }
 -(void)setRating:(double)rating {
     if (rating <= 0) {
@@ -401,6 +404,7 @@
     [cell setShowsEpisodeCount:_axis != UICollectionViewScrollDirectionHorizontal];
     [cell setReleaseDate:TO_NSSTRING(release->release_date)];
     [cell setGenres:TO_NSSTRING(release->genres)];
+    [cell setCompactGenres:_axis == UICollectionViewScrollDirectionHorizontal];
     [cell setRating:release->grade];
     [cell setListStatus:release->profile_list_status];
     return cell;
