@@ -65,10 +65,12 @@
     _legend_name_label = [UILabel new];
     _legend_name_label.text = _legend_name;
     _legend_name_label.textAlignment = NSTextAlignmentLeft;
+    _legend_name_label.font = [UIFont systemFontOfSize:12.5 weight:UIFontWeightMedium];
     
     _legend_count_label = [UILabel new];
     _legend_count_label.text = [@(_legend_count) stringValue];
     _legend_count_label.textAlignment = NSTextAlignmentRight;
+    _legend_count_label.font = [UIFont systemFontOfSize:13 weight:UIFontWeightSemibold];
     _legend_count_label.numberOfLines = 1;
     _legend_count_label.adjustsFontSizeToFitWidth = YES;
     
@@ -204,7 +206,7 @@
 
 -(void)setup {
     _total_indicator_view = [UIView new];
-    _total_indicator_view.layer.cornerRadius = 5;
+    _total_indicator_view.layer.cornerRadius = 7;
     _total_indicator_view.clipsToBounds = YES;
     
     _watching_indicator_view = [UIView new];
@@ -247,7 +249,7 @@
         [_total_indicator_view.topAnchor constraintEqualToAnchor:self.layoutMarginsGuide.topAnchor],
         [_total_indicator_view.leadingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.leadingAnchor constant:5],
         [_total_indicator_view.trailingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.trailingAnchor constant:-5],
-        [_total_indicator_view.heightAnchor constraintEqualToConstant:20],
+        [_total_indicator_view.heightAnchor constraintEqualToConstant:14],
         
         [_watching_indicator_view.topAnchor constraintEqualToAnchor:_total_indicator_view.topAnchor],
         [_watching_indicator_view.leadingAnchor constraintEqualToAnchor:_total_indicator_view.leadingAnchor],
@@ -273,27 +275,27 @@
         [_watching_legend_view.topAnchor constraintEqualToAnchor:_total_indicator_view.bottomAnchor constant:5],
         [_watching_legend_view.leadingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.leadingAnchor],
         [_watching_legend_view.trailingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.centerXAnchor constant:-5],
-        [_watching_legend_view.heightAnchor constraintEqualToConstant:40],
+        [_watching_legend_view.heightAnchor constraintEqualToConstant:36],
         
         [_plan_legend_view.topAnchor constraintEqualToAnchor:_total_indicator_view.bottomAnchor constant:5],
         [_plan_legend_view.leadingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.centerXAnchor constant:5],
         [_plan_legend_view.trailingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.trailingAnchor],
-        [_plan_legend_view.heightAnchor constraintEqualToConstant:40],
+        [_plan_legend_view.heightAnchor constraintEqualToConstant:36],
         
         [_watched_legend_view.topAnchor constraintEqualToAnchor:_watching_legend_view.bottomAnchor constant:5],
         [_watched_legend_view.leadingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.leadingAnchor],
         [_watched_legend_view.trailingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.centerXAnchor constant:-5],
-        [_watched_legend_view.heightAnchor constraintEqualToConstant:40],
+        [_watched_legend_view.heightAnchor constraintEqualToConstant:36],
         
         [_holdon_legend_view.topAnchor constraintEqualToAnchor:_plan_legend_view.bottomAnchor constant:5],
         [_holdon_legend_view.leadingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.centerXAnchor constant:5],
         [_holdon_legend_view.trailingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.trailingAnchor],
-        [_holdon_legend_view.heightAnchor constraintEqualToConstant:40],
+        [_holdon_legend_view.heightAnchor constraintEqualToConstant:36],
         
         [_dropped_legend_view.topAnchor constraintEqualToAnchor:_watched_legend_view.bottomAnchor constant:5],
         [_dropped_legend_view.leadingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.leadingAnchor],
         [_dropped_legend_view.trailingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.centerXAnchor constant:-5],
-        [_dropped_legend_view.heightAnchor constraintEqualToConstant:40],
+        [_dropped_legend_view.heightAnchor constraintEqualToConstant:36],
         [_dropped_legend_view.bottomAnchor constraintEqualToAnchor:self.layoutMarginsGuide.bottomAnchor],
     ]];
 }
