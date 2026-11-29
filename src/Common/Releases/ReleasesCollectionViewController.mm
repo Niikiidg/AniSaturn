@@ -57,12 +57,12 @@
 
     _image_view = [LoadableImageView new];
     _image_view.clipsToBounds = YES;
-    _image_view.layer.cornerRadius = 12;
+    _image_view.layer.cornerRadius = 14;
     _image_view.contentMode = UIViewContentModeScaleAspectFill;
 
     _title_label = [UILabel new];
     _title_label.numberOfLines = 2;
-    _title_label.font = [UIFont systemFontOfSize:13 weight:UIFontWeightSemibold];
+    _title_label.font = [UIFont systemFontOfSize:13.5 weight:UIFontWeightSemibold];
     _title_label.adjustsFontSizeToFitWidth = NO;
     _title_label.lineBreakMode = NSLineBreakByTruncatingTail;
 
@@ -84,7 +84,7 @@
     _rating_badge_label.textAlignment = NSTextAlignmentCenter;
     _rating_badge_label.font = [UIFont systemFontOfSize:12 weight:UIFontWeightBold];
     _rating_badge_label.textColor = [UIColor whiteColor];
-    _rating_badge_label.layer.cornerRadius = 8;
+    _rating_badge_label.layer.cornerRadius = 9;
 
     _list_status_label = [UILabel new];
     _list_status_label.textAlignment = NSTextAlignmentCenter;
@@ -116,10 +116,10 @@
         [_image_view.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
         [_image_view.heightAnchor constraintEqualToConstant:204],
 
-        [_rating_badge_label.trailingAnchor constraintEqualToAnchor:_image_view.trailingAnchor constant:-7],
-        [_rating_badge_label.bottomAnchor constraintEqualToAnchor:_image_view.bottomAnchor constant:-7],
-        [_rating_badge_label.widthAnchor constraintEqualToConstant:42],
-        [_rating_badge_label.heightAnchor constraintEqualToConstant:26],
+        [_rating_badge_label.trailingAnchor constraintEqualToAnchor:_image_view.trailingAnchor constant:-8],
+        [_rating_badge_label.bottomAnchor constraintEqualToAnchor:_image_view.bottomAnchor constant:-8],
+        [_rating_badge_label.widthAnchor constraintEqualToConstant:44],
+        [_rating_badge_label.heightAnchor constraintEqualToConstant:27],
 
         [_list_status_label.topAnchor constraintEqualToAnchor:_image_view.topAnchor constant:8],
         [_list_status_label.leadingAnchor constraintEqualToAnchor:_image_view.leadingAnchor constant:8],
@@ -273,8 +273,8 @@
     UICollectionViewFlowLayout* layout = [UICollectionViewFlowLayout new];
     layout.scrollDirection = _axis;
     layout.sectionInset = UIEdgeInsetsMake(0, 16, 0, 16);
-    layout.minimumLineSpacing = 12;
-    layout.minimumInteritemSpacing = 12;
+    layout.minimumLineSpacing = 14;
+    layout.minimumInteritemSpacing = 14;
 
     _collection_view = [[UICollectionView alloc] initWithFrame:CGRectZero collectionViewLayout:layout];
     [_collection_view registerClass:ReleaseCollectionViewCell.class forCellWithReuseIdentifier:[ReleaseCollectionViewCell getIdentifier]];
