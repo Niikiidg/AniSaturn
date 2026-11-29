@@ -897,6 +897,9 @@
     [_genres_scroll_view addSubview:_genres_stack_view];
 
     _prod_info_view = [[ReleaseNamedImageView alloc] initWithImage:[UIImage systemImageNamed:@"a.circle"]];
+    _prod_info_view.userInteractionEnabled = YES;
+    UITapGestureRecognizer* production_info_tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(onProductionInfoTapped:)];
+    [_prod_info_view addGestureRecognizer:production_info_tap];
     _ep_info_view = [[ReleaseNamedImageView alloc] initWithImage:[UIImage systemImageNamed:@"rectangle.stack"]];
     _status_info_view = [[ReleaseNamedImageView alloc] initWithImage:[UIImage systemImageNamed:@"calendar"]];
     _author_info_view = [[ReleaseNamedImageView alloc] initWithImage:[UIImage systemImageNamed:@"person.3"]];
@@ -1362,6 +1365,25 @@
 
 -(void)releasePreviewView:(ReleasePreviewsView *)release_preview_view didSelectPreviewWithUrl:(NSURL *)url {
     // TODO
+}
+
+-(void)onProductionInfoTapped:(UITapGestureRecognizer*)recognizer {
+    NSString* year_string = TO_NSSTRING(_release->year);
+    NSInteger year = year_string.integerValue;
+
+    if (year <= 0 || _release->season == anixart::Release::Season::Unknown) {
+        return;
+    }
+
+    anixart::requests::FilterRequest filter_request;
+    filter_request.start_year = std::chrono::years{static_cast<int>(year)};
+    filter_request.end_year = std::chrono::years{static_cast<int>(year)};
+    filter_request.season = _release->season;
+
+    anixart::FilterPages::UPtr pages = _api_proxy.api->search().filter_search(filter_request, false, 0);
+    ReleasesViewController* results_view_controller = [[ReleasesViewController alloc] initWithPages:std::move(pages)];
+    results_view_controller.title = [NSString stringWithFormat:@"%@ %@", [ReleasesPageableDataProvider getSeasonNameFor:_release->season], year_string];
+    [self.navigationController pushViewController:results_view_controller animated:YES];
 }
 
 -(IBAction)onStudioButtonPressed:(UIButton*)sender {
