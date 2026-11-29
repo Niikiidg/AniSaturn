@@ -88,9 +88,9 @@
 
     _list_status_label = [UILabel new];
     _list_status_label.textAlignment = NSTextAlignmentCenter;
-    _list_status_label.font = [UIFont systemFontOfSize:10 weight:UIFontWeightSemibold];
+    _list_status_label.font = [UIFont systemFontOfSize:11 weight:UIFontWeightSemibold];
     _list_status_label.textColor = [UIColor whiteColor];
-    _list_status_label.layer.cornerRadius = 7;
+    _list_status_label.layer.cornerRadius = 8;
     _list_status_label.clipsToBounds = YES;
     _list_status_label.hidden = YES;
 
@@ -121,10 +121,10 @@
         [_rating_badge_label.widthAnchor constraintEqualToConstant:42],
         [_rating_badge_label.heightAnchor constraintEqualToConstant:26],
 
-        [_list_status_label.topAnchor constraintEqualToAnchor:_image_view.topAnchor constant:7],
-        [_list_status_label.leadingAnchor constraintEqualToAnchor:_image_view.leadingAnchor constant:7],
+        [_list_status_label.topAnchor constraintEqualToAnchor:_image_view.topAnchor constant:8],
+        [_list_status_label.leadingAnchor constraintEqualToAnchor:_image_view.leadingAnchor constant:8],
         [_list_status_label.trailingAnchor constraintLessThanOrEqualToAnchor:_image_view.trailingAnchor constant:-7],
-        [_list_status_label.heightAnchor constraintEqualToConstant:22],
+        [_list_status_label.heightAnchor constraintEqualToConstant:25],
 
         [_title_label.topAnchor constraintEqualToAnchor:_image_view.bottomAnchor constant:6],
         [_title_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
