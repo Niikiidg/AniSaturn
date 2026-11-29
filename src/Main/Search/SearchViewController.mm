@@ -7,6 +7,7 @@
 
 #import <Foundation/Foundation.h>
 #import "SearchViewController.h"
+#import "AppColor.h"
 
 @interface SearchViewController ()
 @property(nonatomic, retain) UISearchBar* search_bar;
@@ -64,7 +65,30 @@
     [_content_view_controller didMoveToParentViewController:self];
 }
 -(void)setupLayout {
-    
+    self.view.backgroundColor = [AppColorProvider backgroundColor];
+
+    _search_bar.searchBarStyle = UISearchBarStyleMinimal;
+    _search_bar.translucent = NO;
+    _search_bar.backgroundImage = [UIImage new];
+    _search_bar.backgroundColor = [UIColor clearColor];
+    _search_bar.tintColor = [AppColorProvider primaryColor];
+
+    UITextField* search_text_field = _search_bar.searchTextField;
+    search_text_field.backgroundColor = [AppColorProvider foregroundColor1];
+    search_text_field.textColor = [AppColorProvider textColor];
+    search_text_field.font = [UIFont systemFontOfSize:14.5 weight:UIFontWeightMedium];
+    search_text_field.layer.cornerRadius = 12;
+    search_text_field.layer.borderWidth = 1.0 / UIScreen.mainScreen.scale;
+    search_text_field.layer.borderColor = [AppColorProvider foregroundColor2].CGColor;
+    search_text_field.clipsToBounds = YES;
+    search_text_field.clearButtonMode = UITextFieldViewModeWhileEditing;
+    search_text_field.attributedPlaceholder = [[NSAttributedString alloc] initWithString:_search_bar_placeholder ?: @"" attributes:@{
+        NSForegroundColorAttributeName: [AppColorProvider textSecondaryColor],
+        NSFontAttributeName: [UIFont systemFontOfSize:14 weight:UIFontWeightRegular]
+    }];
+    if ([search_text_field.leftView isKindOfClass:UIImageView.class]) {
+        ((UIImageView*)search_text_field.leftView).tintColor = [AppColorProvider textSecondaryColor];
+    }
 }
 
 -(void)setBarButtonsHidden:(BOOL)hidden {
