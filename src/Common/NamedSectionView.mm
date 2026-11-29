@@ -98,7 +98,7 @@
     
     _view.translatesAutoresizingMaskIntoConstraints = NO;
     [NSLayoutConstraint activateConstraints:@[
-        [_view.topAnchor constraintEqualToAnchor:_name_label.bottomAnchor constant:8],
+        [_view.topAnchor constraintEqualToAnchor:_name_label.bottomAnchor constant:10],
         [_view.leadingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.leadingAnchor],
         [_view.trailingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.trailingAnchor],
         [_view.bottomAnchor constraintEqualToAnchor:self.layoutMarginsGuide.bottomAnchor],
