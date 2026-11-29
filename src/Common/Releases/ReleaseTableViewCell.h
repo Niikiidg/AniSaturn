@@ -25,6 +25,7 @@
 -(void)setAccesibilityView:(UIView*)accesibility_view;
 -(void)setRating:(double)rating;
 -(void)setEpCount:(NSUInteger)ep_count totalEpCount:(NSUInteger)total_ep_count;
+-(void)setReleaseDate:(NSString*)release_date;
 
 @end
 
