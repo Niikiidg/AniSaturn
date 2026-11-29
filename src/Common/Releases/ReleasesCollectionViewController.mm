@@ -131,8 +131,8 @@
         [_title_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
         [_title_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
 
-        [_episode_count_label.topAnchor constraintEqualToAnchor:_genres_label.bottomAnchor constant:3],
-        [_release_date_label.topAnchor constraintEqualToAnchor:_title_label.bottomAnchor constant:4],
+        [_episode_count_label.topAnchor constraintEqualToAnchor:_title_label.bottomAnchor constant:4],
+        [_release_date_label.topAnchor constraintEqualToAnchor:_episode_count_label.bottomAnchor constant:3],
         [_release_date_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
         [_release_date_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
 
@@ -209,6 +209,10 @@
 }
 -(void)setCompactGenres:(BOOL)compact {
     _genres_label.numberOfLines = compact ? 1 : 2;
+}
+-(void)setShowsReleaseMetadata:(BOOL)shows_metadata {
+    _release_date_label.hidden = !shows_metadata;
+    _genres_label.hidden = !shows_metadata;
 }
 -(void)setRating:(double)rating {
     if (rating <= 0) {
@@ -403,6 +407,7 @@
     [cell setShowsEpisodeCount:YES];
     [cell setReleaseDate:TO_NSSTRING(release->release_date)];
     [cell setGenres:TO_NSSTRING(release->genres)];
+    [cell setShowsReleaseMetadata:_axis != UICollectionViewScrollDirectionHorizontal];
     [cell setCompactGenres:_axis == UICollectionViewScrollDirectionHorizontal];
     [cell setRating:release->grade];
     [cell setListStatus:release->profile_list_status];
