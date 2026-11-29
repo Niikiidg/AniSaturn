@@ -119,7 +119,7 @@
 }
 
 -(void)setup {
-    self.layer.cornerRadius = 20.0;
+    self.layer.cornerRadius = 22.0;
     self.layer.masksToBounds = YES;
     self.layer.borderWidth = 1.0 / UIScreen.mainScreen.scale;
     self.layer.borderColor = [AppColorProvider foregroundColor2].CGColor;
@@ -297,7 +297,7 @@
 }
 
 -(void)setup {
-    self.layer.cornerRadius = 16;
+    self.layer.cornerRadius = 18;
     self.layer.borderWidth = 1.0 / UIScreen.mainScreen.scale;
     self.layer.borderColor = [AppColorProvider foregroundColor2].CGColor;
     self.clipsToBounds = YES;
@@ -314,8 +314,8 @@
     [NSLayoutConstraint activateConstraints:@[
         [_image_view.leadingAnchor constraintEqualToAnchor:self.layoutMarginsGuide.leadingAnchor],
         [_image_view.centerYAnchor constraintEqualToAnchor:self.layoutMarginsGuide.centerYAnchor],
-        [_image_view.widthAnchor constraintEqualToConstant:32],
-        [_image_view.heightAnchor constraintEqualToConstant:32],
+        [_image_view.widthAnchor constraintEqualToConstant:34],
+        [_image_view.heightAnchor constraintEqualToConstant:34],
         
         [_name_label.leadingAnchor constraintEqualToAnchor:_image_view.trailingAnchor constant:10],
         [_name_label.centerYAnchor constraintEqualToAnchor:self.layoutMarginsGuide.centerYAnchor],
@@ -328,10 +328,10 @@
     _image_view.tintColor = [AppColorProvider primaryColor];
     _image_view.backgroundColor = [AppColorProvider foregroundColor2];
     _image_view.contentMode = UIViewContentModeCenter;
-    _image_view.layer.cornerRadius = 10.0;
+    _image_view.layer.cornerRadius = 11.0;
     _image_view.clipsToBounds = YES;
     _name_label.textColor = [AppColorProvider textColor];
-    _name_label.font = [UIFont systemFontOfSize:13 weight:UIFontWeightSemibold];
+    _name_label.font = [UIFont systemFontOfSize:13.5 weight:UIFontWeightSemibold];
 }
 
 -(void)setName:(NSString *)name {
@@ -359,9 +359,9 @@
 -(void)setup {
     UICollectionViewFlowLayout* layout = [UICollectionViewFlowLayout new];
     layout.scrollDirection = UICollectionViewScrollDirectionVertical;
-    layout.sectionInset = UIEdgeInsetsMake(6, 0, 6, 0);
-    layout.minimumLineSpacing = 10;
-    layout.minimumInteritemSpacing = 10;
+    layout.sectionInset = UIEdgeInsetsMake(8, 0, 8, 0);
+    layout.minimumLineSpacing = 12;
+    layout.minimumInteritemSpacing = 12;
     _options_collection_view = [[UICollectionView alloc] initWithFrame:CGRectZero collectionViewLayout:layout];;
     [_options_collection_view registerClass:DiscoverOptionsCollectionViewCell.class forCellWithReuseIdentifier:[DiscoverOptionsCollectionViewCell getIdentifier]];;
     _options_collection_view.dataSource = self;
@@ -394,7 +394,7 @@
 }
 
 -(CGSize)collectionView:(UICollectionView *)collection_view layout:(UICollectionViewLayout *)collection_view_layout sizeForItemAtIndexPath:(NSIndexPath *)index_path {
-    return CGSizeMake((collection_view.frame.size.width - 10) / 2, 56);
+    return CGSizeMake((collection_view.frame.size.width - 12) / 2, 58);
 }
 
 -(UICollectionViewCell*)collectionView:(UICollectionView *)collection_view cellForItemAtIndexPath:(NSIndexPath *)index_path {
@@ -485,11 +485,11 @@
     _content_stack_view.axis = UILayoutConstraintAxisVertical;
     _content_stack_view.distribution = UIStackViewDistributionFill;
     _content_stack_view.alignment = UIStackViewAlignmentFill;
-    _content_stack_view.spacing = 20;
+    _content_stack_view.spacing = 22;
     _content_stack_view.layoutMargins = UIEdgeInsetsZero;
     
     _interesting_view = [DiscoverInterestingView new];
-    _interesting_view.layoutMargins = UIEdgeInsetsMake(8, 16, 0, 16);
+    _interesting_view.layoutMargins = UIEdgeInsetsMake(10, 16, 0, 16);
     _interesting_view.delegate = self;
     
     _options_view = [DiscoverOptionsView new];
@@ -502,7 +502,8 @@
     [self addChildViewController:_recomended_view_controller];
     
     _recomended_section_view = [[NamedSectionView alloc] initWithName:NSLocalizedString(@"app.discover.recomended", "") view:_recomended_view_controller.view];
-    _recomended_section_view.layoutMargins = UIEdgeInsetsMake(14, 16, 0, 16);
+    _recomended_section_view.layoutMargins = UIEdgeInsetsMake(16, 16, 0, 16);
+    [_recomended_section_view setDiscoverStyleEnabled:YES];
     
     _discussing_view_controller = [[ReleasesCollectionViewController alloc] initWithAxis:UICollectionViewScrollDirectionHorizontal];
     _discussing_view_controller.is_container_view_controller = YES;
@@ -510,7 +511,8 @@
     [self addChildViewController:_discussing_view_controller];
     
     _discussing_section_view = [[NamedSectionView alloc] initWithName:NSLocalizedString(@"app.discover.discussing", "") view:_discussing_view_controller.view];
-    _discussing_section_view.layoutMargins = UIEdgeInsetsMake(16, 16, 0, 16);
+    _discussing_section_view.layoutMargins = UIEdgeInsetsMake(18, 16, 0, 16);
+    [_discussing_section_view setDiscoverStyleEnabled:YES];
     
     _watching_view_controller = [[ReleasesCollectionViewController alloc] initWithAxis:UICollectionViewScrollDirectionHorizontal];
     _watching_view_controller.is_container_view_controller = YES;
@@ -518,14 +520,16 @@
     [self addChildViewController:_watching_view_controller];
     
     _watching_section_view = [[NamedSectionView alloc] initWithName:NSLocalizedString(@"app.discover.watching", "") view:_watching_view_controller.view];
-    _watching_section_view.layoutMargins = UIEdgeInsetsMake(16, 16, 0, 16);
+    _watching_section_view.layoutMargins = UIEdgeInsetsMake(18, 16, 0, 16);
+    [_watching_section_view setDiscoverStyleEnabled:YES];
     
     _collections_view_controller = [[CollectionsCollectionViewController alloc] initWithAxis:UICollectionViewScrollDirectionHorizontal];
     _collections_view_controller.is_container_view_controller = YES;
     [self addChildViewController:_collections_view_controller];
     
     _collections_section_view = [[NamedSectionView alloc] initWithName:NSLocalizedString(@"app.discover.week_collections", "") view:_collections_view_controller.view];
-    _collections_section_view.layoutMargins = UIEdgeInsetsMake(16, 16, 0, 16);
+    _collections_section_view.layoutMargins = UIEdgeInsetsMake(18, 16, 0, 16);
+    [_collections_section_view setDiscoverStyleEnabled:YES];
     
     _comments_view_controller = [[CommentsTableViewController alloc] initWithTableView:[DynamicTableView new] pages:_api_proxy.api->search().comments_week()];
     _comments_view_controller.enable_origin_reference = YES;
@@ -534,11 +538,12 @@
     [self addChildViewController:_comments_view_controller];
     
     _comments_section_view = [[NamedSectionView alloc] initWithName:NSLocalizedString(@"app.discover.week_comments", "") view:_comments_view_controller.view];
-    _comments_section_view.layoutMargins = UIEdgeInsetsMake(16, 16, 0, 16);
+    _comments_section_view.layoutMargins = UIEdgeInsetsMake(18, 16, 0, 16);
+    [_comments_section_view setDiscoverStyleEnabled:YES];
 
     _scroll_view.alwaysBounceVertical = YES;
     _scroll_view.showsVerticalScrollIndicator = NO;
-    _scroll_view.contentInset = UIEdgeInsetsMake(0, 0, 28, 0);
+    _scroll_view.contentInset = UIEdgeInsetsMake(0, 0, 32, 0);
 
     [self.view addSubview:_scroll_view];
     [_scroll_view addSubview:_content_stack_view];
@@ -572,16 +577,16 @@
         [_content_stack_view.bottomAnchor constraintEqualToAnchor:_scroll_view.bottomAnchor],
         
         [_interesting_view.widthAnchor constraintEqualToAnchor:_content_stack_view.widthAnchor],
-        [_interesting_view.heightAnchor constraintEqualToConstant:200],
+        [_interesting_view.heightAnchor constraintEqualToConstant:204],
         [_options_view.widthAnchor constraintEqualToAnchor:_content_stack_view.layoutMarginsGuide.widthAnchor],
         [_recomended_section_view.widthAnchor constraintEqualToAnchor:_content_stack_view.widthAnchor],
-        [_recomended_section_view.heightAnchor constraintEqualToConstant:290],
+        [_recomended_section_view.heightAnchor constraintEqualToConstant:294],
         [_discussing_section_view.widthAnchor constraintEqualToAnchor:_content_stack_view.widthAnchor],
-        [_discussing_section_view.heightAnchor constraintEqualToConstant:290],
+        [_discussing_section_view.heightAnchor constraintEqualToConstant:294],
         [_watching_section_view.widthAnchor constraintEqualToAnchor:_content_stack_view.widthAnchor],
-        [_watching_section_view.heightAnchor constraintEqualToConstant:290],
+        [_watching_section_view.heightAnchor constraintEqualToConstant:294],
         [_collections_section_view.widthAnchor constraintEqualToAnchor:_content_stack_view.widthAnchor],
-        [_collections_section_view.heightAnchor constraintEqualToConstant:250],
+        [_collections_section_view.heightAnchor constraintEqualToConstant:254],
         [_comments_section_view.widthAnchor constraintEqualToAnchor:_content_stack_view.widthAnchor],
         [_comments_section_view.heightAnchor constraintGreaterThanOrEqualToConstant:200],
     ]];
