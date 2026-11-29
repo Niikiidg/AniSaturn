@@ -98,7 +98,6 @@ static const CGFloat RATING_BADGE_HEIGHT = 27;
     _rating_label = [UILabel new];
     _rating_label.layer.cornerRadius = 9;
     _rating_label.font = [UIFont systemFontOfSize:12 weight:UIFontWeightBold];
-    _rating_label.layer.maskedCorners = kCALayerMinXMinYCorner | kCALayerMaxXMinYCorner | kCALayerMinXMaxYCorner;
     _rating_label.layer.masksToBounds = YES;
     _rating_label.textAlignment = NSTextAlignmentCenter;
     
