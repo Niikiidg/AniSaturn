@@ -1154,7 +1154,7 @@
     if (!_release->director.empty()) {
         [author_lines addObject:[NSString stringWithFormat:@"%@ %@", NSLocalizedString(@"app.release.general.author_info.director", ""), TO_NSSTRING(_release->director)]];
     }
-    NSString* author_info_content = [author_lines componentsJoinedByString:@"\\n"];
+    NSString* author_info_content = [author_lines componentsJoinedByString:@"\n"];
 
     [_prod_info_view setContent:prod_info_content];
     [_ep_info_view setContent:ep_info_content];
