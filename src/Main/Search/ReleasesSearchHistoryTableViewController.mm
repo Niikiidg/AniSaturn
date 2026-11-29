@@ -40,6 +40,10 @@
 }
 
 -(void)setup {
+    self.selectionStyle = UITableViewCellSelectionStyleNone;
+    self.backgroundColor = [UIColor clearColor];
+    self.contentView.backgroundColor = [UIColor clearColor];
+    self.contentView.layoutMargins = UIEdgeInsetsMake(4, 18, 4, 18);
     _magnifier_image_view = [[UIImageView alloc] initWithImage:[UIImage systemImageNamed:@"magnifyingglass"]];
     _history_item_label = [UILabel new];
     _history_item_label.numberOfLines = 1;
@@ -64,9 +68,10 @@
 }
 
 -(void)setupLayout {
-    self.backgroundColor = [AppColorProvider backgroundColor];
+    self.backgroundColor = [UIColor clearColor];
     _magnifier_image_view.tintColor = [AppColorProvider textSecondaryColor];
     _history_item_label.textColor = [AppColorProvider textColor];
+    _history_item_label.font = [UIFont systemFontOfSize:13.5 weight:UIFontWeightMedium];
 }
 
 -(void)setHistoryText:(NSString*)text {
@@ -94,6 +99,9 @@
     _table_view = [UITableView new];
     _table_view.delegate = self;
     _table_view.dataSource = self;
+    _table_view.separatorStyle = UITableViewCellSeparatorStyleNone;
+    _table_view.rowHeight = 48;
+    _table_view.contentInset = UIEdgeInsetsMake(8, 0, 8, 0);
     [_table_view registerClass:ReleasesSearchHistoryTableViewCell.class forCellReuseIdentifier:[ReleasesSearchHistoryTableViewCell getIdentifier]];
     
     [self.view addSubview:_table_view];
@@ -121,7 +129,7 @@
 }
 
 -(CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
-    return 40;
+    return 48;
 }
 
 -(UITableViewCell *)tableView:(UITableView *)table_view cellForRowAtIndexPath:(NSIndexPath *)index_path {
