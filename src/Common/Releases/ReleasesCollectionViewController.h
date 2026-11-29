@@ -19,6 +19,7 @@
 -(void)setImageUrl:(NSURL*)image_url;
 -(void)setTitle:(NSString*)title;
 -(void)setSetEpisodeCount:(NSString*)episode_count;
+-(void)setReleaseDate:(NSString*)release_date;
 -(void)setGenres:(NSString*)genres;
 -(void)setRating:(double)rating;
 -(void)setListStatus:(anixart::Profile::ListStatus)list_status;
